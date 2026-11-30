@@ -44,11 +44,6 @@ public sealed class RecordingFrame
 
     internal void Write(Stream stream, bool isRepeatedFrame)
     {
-        if (FetchCounter == 0)
-        {
-            return;
-        }
-
         stream.WriteWord(FetchCounter);
 
         if (isRepeatedFrame)
