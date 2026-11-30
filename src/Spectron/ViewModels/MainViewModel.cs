@@ -304,7 +304,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
     private async Task StartRzxRecording() => await HandleStartRzxRecording();
 
     [RelayCommand(CanExecute = nameof(CanStopRzxRecording))]
-    private void StopRzxRecording() => HandleStopRzxRecording();
+    private async Task StopRzxRecording() => await HandleStopRzxRecording();
 
     [RelayCommand]
     private void ShowScreenshotViewer() => OpenScreenshotViewer();
