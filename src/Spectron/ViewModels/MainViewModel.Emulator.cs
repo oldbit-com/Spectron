@@ -183,6 +183,7 @@ partial class MainViewModel
             return;
         }
 
+        Emulator.RzxRecorder?.Stop();
         Emulator.Shutdown();
         Emulator.FrameCompleted -= EmulatorFrameCompleted;
         Emulator.ExecutionStopped -= EmulatorExecutionStopped;
