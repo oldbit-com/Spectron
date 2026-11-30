@@ -195,7 +195,7 @@ The Favorites Manager helps organize your favorite games, demos, and files, acce
 Playback of RZX files (recordings of ZX Spectrum games) is supported. You can find many RZX files in the [RZX Archive](https://www.rzxarchive.co.uk/).
 
 ## RZX Recording
-Recording of RZX files is supported. Note that tape loading speed and clock speed will be changed to compatible settings (no fast loading or non-standard CPU clocks). Data is always compressed and uses SZX snapshot format.
+Recording of RZX files is supported. Note that tape speed and clock speed will be changed to compatible settings (no fast loading/saving or non-standard CPU clocks). Data is always compressed and uses SZX snapshot format.
 
 ## Custom Color Palettes
 Custom color palettes allow you to modify the Spectrum's default palette. There are several predefined palettes and simple editor available. Any color can be customized to your liking.

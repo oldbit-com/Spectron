@@ -161,7 +161,9 @@ partial class MainViewModel
             if (file != null && Emulator != null)
             {
                 RzxRecordingStatus = RecordingStatus.Recording;
+
                 TapeLoadSpeed = TapeSpeed.Normal;
+                Emulator.TapeManager.TapeSaveSpeed = TapeSpeed.Normal;
                 ClockMultiplier = 1;
 
                 var recorder = new RzxRecorder(Emulator, _snapshotManager, file.Path.LocalPath);
