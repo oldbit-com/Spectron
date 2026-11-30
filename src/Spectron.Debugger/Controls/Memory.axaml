@@ -9,7 +9,7 @@
              x:Class="OldBit.Spectron.Debugger.Controls.Memory">
 
     <Grid RowDefinitions="30,*">
-        <Border Grid.Row="0" BorderBrush="{StaticResource TextControlBorderBrush}" BorderThickness="2">
+        <Border Grid.Row="0" BorderBrush="{DynamicResource SemiColorBorder}" BorderThickness="2">
             <TextBlock
                 Text="Memory"
                 HorizontalAlignment="Center"
@@ -18,13 +18,13 @@
                 FontSize="9"/>
         </Border>
 
-        <Border Grid.Row="1" Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}">
+        <Border Grid.Row="1" Background="{DynamicResource SemiColorFill0}">
             <hex:HexViewer
                 Name="MemoryView"
                 Data="{Binding Memory}"
                 FontFamily="{StaticResource HackRegular}"
                 FontSize="14"
-                Foreground="{DynamicResource SystemBaseHighColor}"
+                Foreground="{DynamicResource SemiColorText0}"
                 HorizontalAlignment="Center"
                 GroupSize="0"
                 IsOffsetVisible="True"
@@ -33,7 +33,7 @@
 
                 <hex:HexViewer.Styles>
                     <Style Selector="hex|HexViewerRow">
-                        <Setter Property="OffsetForeground" Value="{DynamicResource SystemBaseHighColor}"/>
+                        <Setter Property="OffsetForeground" Value="{DynamicResource SemiColorText0}"/>
                     </Style>
                 </hex:HexViewer.Styles>
             </hex:HexViewer>

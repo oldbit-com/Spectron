@@ -20,7 +20,7 @@
                     ToolTip.Tip="Add Breakpoint">
                 <Path
                     Data="M12 5v14M5 12h14"
-                    Stroke="{DynamicResource ButtonForeground}" StrokeThickness="4" StrokeLineCap="Round"
+                    Stroke="{DynamicResource SemiColorText1}" StrokeThickness="4" StrokeLineCap="Round"
                     Height="12" Width="12"
                     Stretch="UniformToFill"/>
             </Button>
@@ -31,7 +31,7 @@
                     ToolTip.Tip="Remove Breakpoint">
                 <Path
                     Data="M4 12h16"
-                    Stroke="{DynamicResource ButtonForeground}" StrokeThickness="4" StrokeLineCap="Round"
+                    Stroke="{DynamicResource SemiColorText1}" StrokeThickness="4" StrokeLineCap="Round"
                     Width="12"
                     Stretch="UniformToFill"
                     Classes.IsDisabled="{Binding !$parent.IsEnabled}"/>

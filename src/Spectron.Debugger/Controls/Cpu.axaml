@@ -14,7 +14,7 @@
     </UserControl.Resources>
 
     <Grid RowDefinitions="30,*">
-        <Border Grid.Row="0" Grid.ColumnSpan="2" BorderBrush="{StaticResource TextControlBorderBrush}" BorderThickness="2">
+        <Border Grid.Row="0" Grid.ColumnSpan="2" BorderBrush="{DynamicResource SemiColorBorder}" BorderThickness="2">
             <TextBlock
                 Text="CPU"
                 HorizontalAlignment="Center"
@@ -23,7 +23,7 @@
                 FontSize="9"/>
         </Border>
 
-        <Border Grid.Row="1" Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}">
+        <Border Grid.Row="1" Background="{DynamicResource SemiColorFill0}">
             <ScrollViewer>
             <Grid ColumnDefinitions="*,*" RowDefinitions="35,35,35,35,35,35,35,50,96">
                 <local:Register Grid.Column="0" Grid.Row="0" Width="130" RegisterName="PC" Value="{Binding PC, Converter={StaticResource HexConverter}}"/>

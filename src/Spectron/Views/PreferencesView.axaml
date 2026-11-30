@@ -26,7 +26,7 @@
     <Window.Styles>
         <Style Selector="Border.Tab">
             <Setter Property="Padding" Value="10" />
-            <Setter Property="Background" Value="{DynamicResource SystemChromeMediumColor}"/>
+            <Setter Property="Background" Value="{DynamicResource SemiColorFill0}"/>
         </Style>
         <Style Selector="RadioButton.Center">
             <Setter Property="Padding" Value="8 2 0 0" />
@@ -292,7 +292,7 @@
                                     Grid.Row="2"
                                     Grid.Column="1"
                                     Margin="10"
-                                    Foreground="{DynamicResource SystemControlErrorTextForegroundBrush}"
+                                    Foreground="{DynamicResource SemiColorDanger}"
                                     VerticalAlignment="Stretch"
                                     TextWrapping="Wrap"
                                     Text="{Binding ValidationSummary}"/>

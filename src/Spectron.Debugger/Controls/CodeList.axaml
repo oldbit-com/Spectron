@@ -9,7 +9,7 @@
              x:Class="OldBit.Spectron.Debugger.Controls.CodeList">
 
     <Grid RowDefinitions="30,*">
-        <Border Grid.Row="0" Grid.ColumnSpan="2" BorderBrush="{StaticResource TextControlBorderBrush}" BorderThickness="2">
+        <Border Grid.Row="0" Grid.ColumnSpan="2" BorderBrush="{DynamicResource SemiColorBorder}" BorderThickness="2">
             <TextBlock
                 Text="Code"
                 HorizontalAlignment="Center"

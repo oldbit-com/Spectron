@@ -44,7 +44,7 @@
             CanUserSortColumns="False"
             CanUserResizeColumns="True"
             BorderThickness="2"
-            BorderBrush="{DynamicResource DataGridGridLinesBrush}">
+            BorderBrush="{DynamicResource SemiColorBorder}">
 
             <DataGrid.Styles>
                 <Style Selector="DataGridCell:current /template/ Grid#FocusVisual">

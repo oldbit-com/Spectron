@@ -25,7 +25,7 @@
         <Style Selector="Button.Toolbar">
             <Setter Property="Height" Value="30"/>
             <Setter Property="Width" Value="30"/>
-            <Setter Property="Background" Value="{DynamicResource SystemAltLowColor}"/>
+            <Setter Property="Background" Value="Transparent"/>
         </Style>
         <Style Selector="material|MaterialIcon">
             <Setter Property="Width" Value="15"/>
@@ -92,7 +92,7 @@
             Margin="1"
             DataContext="{Binding MemoryViewModel}"/>
 
-        <GridSplitter Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="4" Background="{DynamicResource SystemChromeLowColor}" Margin="2" ResizeDirection="Rows"/>
+        <GridSplitter Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="4" Background="{DynamicResource SemiColorBorder}" Margin="2" ResizeDirection="Rows"/>
 
         <TabControl Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="4">
             <TabItem Header="Immediate">
