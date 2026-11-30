@@ -154,16 +154,16 @@
                             <Grid ColumnDefinitions="*,*">
                                 <Grid Grid.Column="0" ColumnDefinitions="100,*" RowDefinitions="40,40,40,40">
                                     <TextBlock Grid.Row="0" Grid.Column="0" Text="Machine" VerticalAlignment="Center" Classes="Center"/>
-                                    <ComboBox  Grid.Row="0" Grid.Column="1" Width="180" ItemsSource="{Binding ComputerTypes}" SelectedItem="{Binding ComputerType}" DisplayMemberBinding="{Binding Name}"/>
+                                    <ComboBox  Grid.Row="0" Grid.Column="1" Width="200" ItemsSource="{Binding ComputerTypes}" SelectedItem="{Binding ComputerType}" DisplayMemberBinding="{Binding Name}" VerticalAlignment="Center"/>
 
                                     <TextBlock Grid.Row="1" Grid.Column="0" Text="Joystick" VerticalAlignment="Center" Classes="Center"/>
-                                    <ComboBox  Grid.Row="1" Grid.Column="1" Width="180" ItemsSource="{Binding JoystickTypes}" SelectedItem="{Binding JoystickType}" DisplayMemberBinding="{Binding Name}"/>
+                                    <ComboBox  Grid.Row="1" Grid.Column="1" Width="200" ItemsSource="{Binding JoystickTypes}" SelectedItem="{Binding JoystickType}" DisplayMemberBinding="{Binding Name}" VerticalAlignment="Center"/>
 
                                     <TextBlock Grid.Row="2" Grid.Column="0" Text="Mouse" VerticalAlignment="Center" Classes="Center"/>
-                                    <ComboBox  Grid.Row="2" Grid.Column="1" Width="180" ItemsSource="{Binding MouseTypes}" SelectedItem="{Binding MouseType}" DisplayMemberBinding="{Binding Name}"/>
+                                    <ComboBox  Grid.Row="2" Grid.Column="1" Width="200" ItemsSource="{Binding MouseTypes}" SelectedItem="{Binding MouseType}" DisplayMemberBinding="{Binding Name}" VerticalAlignment="Center"/>
 
                                     <TextBlock Grid.Row="3" Grid.Column="0" Text="Tape Speed" VerticalAlignment="Center" Classes="Center"/>
-                                    <ComboBox  Grid.Row="3" Grid.Column="1" Width="180" ItemsSource="{Binding TapeLoadSpeeds}" SelectedItem="{Binding TapeLoadSpeed}" DisplayMemberBinding="{Binding Name}"/>
+                                    <ComboBox  Grid.Row="3" Grid.Column="1" Width="200" ItemsSource="{Binding TapeLoadSpeeds}" SelectedItem="{Binding TapeLoadSpeed}" DisplayMemberBinding="{Binding Name}" VerticalAlignment="Center"/>
                                 </Grid>
 
                                 <Grid Grid.Column="1"  RowDefinitions="40,40,40,40,40">
