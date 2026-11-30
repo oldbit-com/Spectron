@@ -13,16 +13,39 @@ public sealed class SnapshotManager(
     IStateSnapshotStore stateSnapshotStore,
     StateSnapshotManager stateSnapshotManager)
 {
-    public Emulator Load(Stream stream, FileType fileType)
+    public Emulator Load(Stream stream, FileType fileType) => fileType switch
     {
-        return fileType switch
+        FileType.Sna => snaSnapshot.Load(stream),
+        FileType.Szx => szxSnapshot.Load(stream),
+        FileType.Z80 => z80Snapshot.Load(stream),
+        FileType.Spectron => stateSnapshotManager.CreateEmulator(stateSnapshotStore.Load(stream)!),
+        _ => throw new NotSupportedException($"The file type '{fileType}' is not supported.")
+    };
+
+    public void Save(Stream stream, FileType fileType, Emulator emulator)
+    {
+        switch (fileType)
         {
-            FileType.Sna => snaSnapshot.Load(stream),
-            FileType.Szx => szxSnapshot.Load(stream),
-            FileType.Z80 => z80Snapshot.Load(stream),
-            FileType.Spectron => stateSnapshotManager.CreateEmulator(stateSnapshotStore.Load(stream)!),
-            _ => throw new NotSupportedException($"The file type '{fileType}' is not supported.")
-        };
+            case FileType.Sna:
+                snaSnapshot.Save(stream, emulator);
+                break;
+
+            case FileType.Szx:
+                szxSnapshot.Save(stream, emulator);
+                break;
+
+            case FileType.Z80:
+                z80Snapshot.Save(stream, emulator);
+                break;
+
+            case FileType.Spectron:
+                var stateSnapshot = StateSnapshotManager.CreateSnapshot(emulator);
+                stateSnapshotStore.Save(stream, stateSnapshot);
+                break;
+
+            default:
+                throw new NotSupportedException($"The file type '{fileType}' is not supported.");
+        }
     }
 
     public void Save(string filePath, Emulator emulator)

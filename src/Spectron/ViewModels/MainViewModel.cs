@@ -85,7 +85,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
     private PokeFile? _pokeFile;
     private MouseInputHandler? _mouseInputHandler;
     private BreakpointHandler? _breakpointHandler;
-    private RzxController? _rzxController;
+    private RzxPlayer? _rzxPlayer;
 
     public Image ScreenControl { get; set; } = null!;
     public Window? MainWindow { get; set; }
@@ -177,9 +177,30 @@ public partial class MainViewModel : ObservableObject, IDisposable
     [NotifyCanExecuteChangedFor(nameof(StopRecordingCommand))]
     public partial RecordingStatus RecordingStatus { get; set; } = RecordingStatus.None;
 
-    public bool CanStartRecording => RecordingStatus == RecordingStatus.None;
+    public bool CanStartRecording =>
+        RecordingStatus == RecordingStatus.None &&
+        RzxRecordingStatus == RecordingStatus.None;
 
-    public bool CanStopRecording => RecordingStatus != RecordingStatus.None;
+    public bool CanStopRecording => RecordingStatus == RecordingStatus.Recording;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanStartRzxRecording))]
+    [NotifyPropertyChangedFor(nameof(CanStopRzxRecording))]
+    [NotifyPropertyChangedFor(nameof(CanSetTapeLoadSpeed))]
+    [NotifyPropertyChangedFor(nameof(CanSetClockMultiplier))]
+    [NotifyCanExecuteChangedFor(nameof(StartRzxRecordingCommand))]
+    [NotifyCanExecuteChangedFor(nameof(StopRzxRecordingCommand))]
+    [NotifyCanExecuteChangedFor(nameof(StartAudioRecordingCommand))]
+    [NotifyCanExecuteChangedFor(nameof(StartVideoRecordingCommand))]
+    [NotifyCanExecuteChangedFor(nameof(SetTapeLoadSpeedCommand))]
+    [NotifyCanExecuteChangedFor(nameof(SetClockMultiplierCommand))]
+    public partial RecordingStatus RzxRecordingStatus { get; set; } = RecordingStatus.None;
+
+    public bool CanStartRzxRecording =>
+        RecordingStatus == RecordingStatus.None &&
+        RzxRecordingStatus == RecordingStatus.None;
+
+    public bool CanStopRzxRecording => RzxRecordingStatus == RecordingStatus.Recording;
 
     [ObservableProperty]
     public partial int TimeMachineCountdownSeconds { get; set; }
@@ -256,10 +277,10 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
     // Control
     [RelayCommand]
-    private void SetEmulationSpeed(int emulationSpeed) => HandleSetEmulationSpeed(emulationSpeed);
+    private void SetEmulationSpeed(int emulationSpeed) => EmulationSpeed = emulationSpeed;
 
-    [RelayCommand]
-    private void SetClockMultiplier(int clockMultiplier) => HandleSetClockMultiplier(clockMultiplier);
+    [RelayCommand(CanExecute = nameof(CanSetClockMultiplier))]
+    private void SetClockMultiplier(int clockMultiplier) => ClockMultiplier = clockMultiplier;
 
     [RelayCommand]
     private void TogglePause() => HandleTogglePause();
@@ -279,6 +300,8 @@ public partial class MainViewModel : ObservableObject, IDisposable
     [RelayCommand]
     private void HardReset() => HandleMachineReset(hardReset: true);
 
+    public bool CanSetClockMultiplier => RzxRecordingStatus == RecordingStatus.None;
+
     // Tools
     [RelayCommand(CanExecute = nameof(CanStartRecording))]
     private async Task StartAudioRecording() => await HandleStartAudioRecordingAsync();
@@ -288,6 +311,12 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
     [RelayCommand(CanExecute = nameof(CanStopRecording))]
     private void StopRecording() => HandleStopRecording();
+
+    [RelayCommand(CanExecute = nameof(CanStartRzxRecording))]
+    private async Task StartRzxRecording() => await HandleStartRzxRecording();
+
+    [RelayCommand(CanExecute = nameof(CanStopRzxRecording))]
+    private async Task StopRzxRecording() => await HandleStopRzxRecording();
 
     [RelayCommand]
     private void ShowScreenshotViewer() => OpenScreenshotViewer();
@@ -322,8 +351,10 @@ public partial class MainViewModel : ObservableObject, IDisposable
     private void ShowFavoritesView() => OpenFavoritesWindow();
 
     // Tape
-    [RelayCommand]
-    private void SetTapeLoadSpeed(TapeSpeed tapeSpeed) => HandleSetTapeLoadingSpeed(tapeSpeed);
+    [RelayCommand(CanExecute = nameof(CanSetTapeLoadSpeed))]
+    private void SetTapeLoadSpeed(TapeSpeed tapeSpeed) => TapeLoadSpeed = tapeSpeed;
+
+    public bool CanSetTapeLoadSpeed => RzxRecordingStatus == RecordingStatus.None;
 
     // Debug
     [RelayCommand]

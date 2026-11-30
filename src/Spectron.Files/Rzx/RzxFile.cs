@@ -11,17 +11,17 @@ public sealed class RzxFile
     /// <summary>
     /// Gets the RZX file header.
     /// </summary>
-    public RzxHeader Header { get; private set; } = new();
+    public RzxHeader Header { get; init; } = new();
 
     /// <summary>
     /// Gets the program that created this RZX file.
     /// </summary>
-    public CreatorBlock? Creator { get; private set; }
+    public CreatorBlock? Creator { get; set; }
 
     /// <summary>
     /// Gets a list of snapshots contained in the RZX file.
     /// </summary>
-    public List<SnapshotBlock> Snapshots { get; private set; } = [];
+    public List<SnapshotBlock> Snapshots { get; } = [];
 
     /// <summary>
     /// Loads a RZX file from the given stream.
@@ -65,5 +65,20 @@ public sealed class RzxFile
         }
 
         return file;
+    }
+
+    /// <summary>
+    /// Saves this RZX file to the specified stream.
+    /// </summary>
+    /// <param name="stream">The stream to which the RZX data is written.</param>
+    public void Save(Stream stream)
+    {
+        Header.Write(stream);
+        Creator?.Write(stream);
+
+        foreach (var snapshot in Snapshots)
+        {
+            snapshot.Write(stream);
+        }
     }
 }

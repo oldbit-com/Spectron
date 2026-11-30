@@ -461,12 +461,12 @@ public sealed class NativeMainMenu
 
         var toolsSubMenu = new NativeMenu
         {
-            new NativeMenuItem("Record Audio...")
+            new NativeMenuItem("Record Audio Only...")
             {
                 Command = _viewModel.StartAudioRecordingCommand
             },
 
-            new NativeMenuItem("Record Video...")
+            new NativeMenuItem("Record Audio and Video...")
             {
                 Command = _viewModel.StartVideoRecordingCommand,
             },
@@ -474,6 +474,18 @@ public sealed class NativeMainMenu
             new NativeMenuItem("Stop Recording")
             {
                 Command = _viewModel.StopRecordingCommand,
+            },
+
+            new NativeMenuItemSeparator(),
+
+            new NativeMenuItem("Record RZX...")
+            {
+                Command = _viewModel.StartRzxRecordingCommand
+            },
+
+            new NativeMenuItem("Stop RZX Recording")
+            {
+                Command = _viewModel.StopRzxRecordingCommand,
             },
 
             new NativeMenuItemSeparator(),

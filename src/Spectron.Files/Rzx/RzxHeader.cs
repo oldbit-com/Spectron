@@ -25,6 +25,7 @@ public sealed class RzxHeader
 
     /// <summary>
     /// Flags.
+    /// b0: if set, all data following the main header and up to the Security Signature Block is signed.
     /// </summary>
     public DWord Flags { get; private set; }
 
@@ -39,5 +40,13 @@ public sealed class RzxHeader
         header.Flags = reader.ReadDWord();
 
         return header;
+    }
+
+    internal void Write(Stream writer)
+    {
+        writer.WriteChars(Signature, 4);
+        writer.WriteByte(MajorVersion);
+        writer.WriteByte(MinorVersion);
+        writer.WriteDWord(Flags);
     }
 }

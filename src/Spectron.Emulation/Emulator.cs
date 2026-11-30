@@ -83,7 +83,8 @@ public sealed class Emulator
     public GamepadManager GamepadManager { get; }
     public MouseManager MouseManager { get; }
     public CommandManager CommandManager { get; }
-    public RzxController? RzxController { get; internal set; }
+    public RzxPlayer? RzxPlayer { get; internal set; }
+    public RzxRecorder? RzxRecorder { get; private set; }
 
     public ComputerType ComputerType { get; }
     public RomType RomType { get; }
@@ -207,7 +208,7 @@ public sealed class Emulator
         _isFrameInProgress = false;
         _ticksSinceReset = 0;
 
-        RzxController = null;
+        RzxPlayer = null;
         AudioManager.ResetAudio();
         Memory.Reset();
         Cpu.Reset();
@@ -218,6 +219,8 @@ public sealed class Emulator
         DivMmc.Reset();
         Beta128.Reset();
         Ula.Reset();
+
+        RestartRzxRecorder();
     }
 
     public void Break()
@@ -329,6 +332,7 @@ public sealed class Emulator
         UlaPlus.ActiveChanged += (_, _) => InvalidateUlaPlus();
         UlaPlus.PaletteChanged += (_, _) => InvalidateUlaPlus();
         Beta128.DiskActivity += _ => DiskDriveManager.OnDiskActivity();
+        Cpu.InterruptAccepted += () => RzxRecorder?.InterruptAccepted();
 
         // ROM traps rely on the original tape routines, so they are only enabled for ROMs that contain them
         // Subscribed first, so the step check runs before breakpoint handlers added later
@@ -384,9 +388,11 @@ public sealed class Emulator
             _isNmiRequested = false;
 
             Cpu.TriggerNmi();
+
+            RzxRecorder?.Restart();
         }
 
-        if (RzxController == null || RzxController.IsPlaybackActive)
+        if (RzxPlayer == null || RzxPlayer.IsPlaybackActive)
         {
             // Run returns early when a breakpoint or a step stops the CPU. It can also return straight away
             // when a break was requested during the last instruction of the previous frame, so keep running.
@@ -428,11 +434,13 @@ public sealed class Emulator
             return;
         }
 
-        if (RzxController != null)
+        RzxRecorder?.NewFrame();
+
+        if (RzxPlayer != null)
         {
-            if (RzxController.IsPlaybackActive)
+            if (RzxPlayer.IsPlaybackActive)
             {
-                Cpu.Clock.NewFrame(frameFetches: RzxController.CurrentFrame?.FetchCounter ?? 0);
+                Cpu.Clock.NewFrame(frameFetches: RzxPlayer.CurrentFrame?.FetchCounter ?? 0);
             }
         }
         else
@@ -447,6 +455,8 @@ public sealed class Emulator
 
     private void EndFrame()
     {
+        RzxRecorder?.EndFrame();
+
         _ticksSinceReset += Clock.UlaTicks;
 
         var audioBuffer = AudioManager.EndFrame();
@@ -455,13 +465,13 @@ public sealed class Emulator
 
         FrameCompleted?.Invoke(ScreenBuffer.FrameBuffer, audioBuffer);
 
-        if (RzxController?.IsPlaybackActive != true)
+        if (RzxPlayer?.IsPlaybackActive != true)
         {
             _timeMachine.AddEntry(this);
         }
         else
         {
-            RzxController.NextFrame();
+            RzxPlayer.NextFrame();
         }
     }
 
@@ -560,6 +570,46 @@ public sealed class Emulator
             // case RomRoutines.SAVE_ETC:
             //     SnapshotManager.Save("2048.szx", this);
             //     break;
+        }
+    }
+
+    private void RestartRzxRecorder()
+    {
+        if (RzxRecorder == null)
+        {
+            return;
+        }
+
+        lock (_frameLock)
+        {
+            RzxRecorder?.Restart();
+        }
+    }
+
+    internal void AttachRzxRecorder(RzxRecorder recorder)
+    {
+        lock (_frameLock)
+        {
+            RzxRecorder = recorder;
+            Bus.PortRead = recorder.PortRead;
+
+            recorder.Attached();
+        }
+    }
+
+    internal void DetachRzxRecorder(RzxRecorder recorder)
+    {
+        lock (_frameLock)
+        {
+            if (RzxRecorder != recorder)
+            {
+                return;
+            }
+
+            recorder.Detached();
+
+            Bus.PortRead = null;
+            RzxRecorder = null;
         }
     }
 }

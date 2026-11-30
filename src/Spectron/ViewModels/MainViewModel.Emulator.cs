@@ -98,11 +98,11 @@ partial class MainViewModel
         }
         else if (fileType == FileType.Rzx)
         {
-            _rzxController = new RzxController(_snapshotManager, stream);
-            _rzxController.PlaybackProgressChanged += (_, e) => StatusBarViewModel.RzxPlayProgress = $"{e.Progress:P2}";
-            _rzxController.PlaybackCompleted += (_, _) => StatusBarViewModel.RzxPlayProgress = "Completed";
+            _rzxPlayer = new RzxPlayer(_snapshotManager, stream);
+            _rzxPlayer.PlaybackProgressChanged += (_, e) => StatusBarViewModel.RzxPlayProgress = $"{e.Progress:P2}";
+            _rzxPlayer.PlaybackCompleted += (_, _) => StatusBarViewModel.RzxPlayProgress = "Completed";
 
-            emulator = _rzxController.Emulator;
+            emulator = _rzxPlayer.Emulator;
             emulator.ConfigureAudio(_preferences.Audio);
         }
 
@@ -183,6 +183,8 @@ partial class MainViewModel
             return;
         }
 
+        TrySavePendingRzxRecording();
+
         Emulator.Shutdown();
         Emulator.FrameCompleted -= EmulatorFrameCompleted;
         Emulator.ExecutionStopped -= EmulatorExecutionStopped;
@@ -216,7 +218,7 @@ partial class MainViewModel
     {
         _pokeFile = null;
 
-        if (hardReset || _rzxController != null)
+        if (hardReset || _rzxPlayer != null)
         {
             CreateEmulator(_preferences.ComputerType, _preferences.RomType, ClockMultiplier, hardReset: true);
         }
@@ -228,23 +230,21 @@ partial class MainViewModel
             ConfigureDebugging(Emulator);
         }
 
-        _rzxController = null;
+        _rzxPlayer = null;
         RecentFilesViewModel.CurrentFileName = string.Empty;
         UpdateWindowTitle();
     }
 
-    private void HandleSetEmulationSpeed(int emulationSpeed)
+    partial void OnEmulationSpeedChanged(int value)
     {
-        EmulationSpeed = emulationSpeed;
-        StatusBarViewModel.Speed = emulationSpeed == -1 ? "Max" : $"{emulationSpeed}%";
-        Emulator?.EmulationSpeed = emulationSpeed;
+        StatusBarViewModel.Speed = value == -1 ? "Max" : $"{value}%";
+        Emulator?.EmulationSpeed = value;
     }
 
-    private void HandleSetClockMultiplier(int clockMultiplier)
+    partial void OnClockMultiplierChanged(int value)
     {
-        ClockMultiplier = clockMultiplier;
-        StatusBarViewModel.Clock = clockMultiplier == 1 ? "" : $"{3.5 * clockMultiplier} MHz";
-        Emulator?.Clock.Multiplier = clockMultiplier;
+        StatusBarViewModel.Clock = value == 1 ? "" : $"{3.5 * value} MHz";
+        Emulator?.Clock.Multiplier = value;
     }
 
     private async Task HandleChangeRomAsync(RomType romType)
@@ -330,7 +330,7 @@ partial class MainViewModel
         IsInterface1Enabled = Emulator.Interface1.IsEnabled;
         NumberOfMicrodrives = _preferences.Interface1.NumberOfDrives;
 
-        StatusBarViewModel.IsRzxPlaying = _rzxController != null;
+        StatusBarViewModel.IsRzxPlaying = _rzxPlayer != null;
         StatusBarViewModel.IsMcpServerEnabled =_preferences.McpServer.IsEnabled;
     }
 
@@ -387,7 +387,7 @@ partial class MainViewModel
     }
 
     partial void OnTapeLoadSpeedChanged(TapeSpeed value) =>
-        Emulator?.TapeManager.TapeLoadSpeed = TapeLoadSpeed;
+        Emulator?.TapeManager.TapeLoadSpeed = value;
 
     partial void OnIsTimeMachineEnabledChanged(bool value) =>
         _timeMachine.IsEnabled = value;

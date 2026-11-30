@@ -7,6 +7,7 @@
              xmlns:material="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              xmlns:icons="clr-namespace:Material.Icons;assembly=Material.Icons"
              xmlns:converters="clr-namespace:OldBit.Spectron.Converters"
+             xmlns:models="clr-namespace:OldBit.Spectron.Models"
              mc:Ignorable="d" d:DesignWidth="30" d:DesignHeight="400"
              x:Class="OldBit.Spectron.Controls.MainToolbar">
 
@@ -67,15 +68,27 @@
 
         <Button
             ToolTip.Tip="Start Video Record"
-            IsVisible="{Binding !RecordingStatus}"
             Command="{Binding StartVideoRecordingCommand}">
             <material:MaterialIcon Kind="Record" Foreground="Red"/>
+            <Button.IsVisible>
+                <MultiBinding Converter="{x:Static BoolConverters.And}">
+                    <Binding Path="RecordingStatus" Converter="{StaticResource ValueEqualityConverter}" ConverterParameter="{x:Static models:RecordingStatus.None}"/>
+                    <Binding Path="RzxRecordingStatus" Converter="{StaticResource ValueEqualityConverter}" ConverterParameter="{x:Static models:RecordingStatus.None}"/>
+                </MultiBinding>
+            </Button.IsVisible>
         </Button>
 
         <Button
             ToolTip.Tip="Stop Recording"
             IsVisible="{Binding RecordingStatus}"
             Command="{Binding StopRecordingCommand}">
+            <material:MaterialIcon Kind="Stop" Foreground="Red"/>
+        </Button>
+
+        <Button
+            ToolTip.Tip="Stop RZX Recording"
+            IsVisible="{Binding RzxRecordingStatus}"
+            Command="{Binding StopRzxRecordingCommand}">
             <material:MaterialIcon Kind="Stop" Foreground="Red"/>
         </Button>
 
