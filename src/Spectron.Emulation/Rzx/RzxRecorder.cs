@@ -32,9 +32,7 @@ public sealed class RzxRecorder(Emulator emulator, SnapshotManager snapshotManag
     private long _completedFramesFetches;
     private long _rzxFrameStartFetches;
 
-    private bool _isInterruptPending;
-    private long _boundaryFetches;
-    private int _boundaryInCount;
+    private FrameBoundary? _pendingBoundary;
 
     private readonly RzxFile _recording = new()
     {
@@ -51,6 +49,8 @@ public sealed class RzxRecorder(Emulator emulator, SnapshotManager snapshotManag
     public bool IsRecording { get; private set; }
 
     private long TotalFetches => _completedFramesFetches + emulator.Cpu.Clock.FrameFetches;
+
+    private FrameBoundary CurrentBoundary => new(TotalFetches, _inValues.Count);
 
     /// <summary>
     /// Starts recording. Safe to call while the emulator is running, the recording starts between frames.
@@ -83,21 +83,15 @@ public sealed class RzxRecorder(Emulator emulator, SnapshotManager snapshotManag
         IsRecording = true;
 
         _completedFramesFetches = 0;
-        _rzxFrameStartFetches = TotalFetches;
-        _isInterruptPending = false;
-        _inValues.Clear();
+        _pendingBoundary = null;
 
         AddSnapshot();
     }
 
     internal void Detached()
     {
-        if (_isInterruptPending)
-        {
-            EndFrame(_boundaryFetches, _boundaryInCount);
-        }
-
-        EndFrame(TotalFetches, _inValues.Count);
+        WriteFrameAtPendingBoundary();
+        TryWriteRzxFrame(CurrentBoundary);
 
         if (_currentSnapshot?.Recording.Frames.Count == 0)
         {
@@ -111,24 +105,19 @@ public sealed class RzxRecorder(Emulator emulator, SnapshotManager snapshotManag
 
     internal void EndFrame()
     {
-        if (_isInterruptPending)
-        {
-            // The interrupt signalled at the end of the previous frame was not accepted
-            EndFrame(_boundaryFetches, _boundaryInCount);
-        }
+        // A boundary carried over from the previous frame means its interrupt was ignored.
+        WriteFrameAtPendingBoundary();
 
-        _isInterruptPending = true;
-        _boundaryFetches = TotalFetches;
-        _boundaryInCount = _inValues.Count;
+        _pendingBoundary = CurrentBoundary;
     }
 
     internal void InterruptAccepted()
     {
-        _isInterruptPending = false;
+        _pendingBoundary = null;
 
-        var isFrameEnded = EndFrame(TotalFetches, _inValues.Count);
+        var frameWritten = TryWriteRzxFrame(CurrentBoundary);
 
-        if (!isFrameEnded && _currentSnapshot?.Recording.Frames.Count == 0)
+        if (!frameWritten && _currentSnapshot?.Recording.Frames.Count == 0)
         {
             // The interrupt was accepted straight after the snapshot was taken. Playback starts with
             // instructions, not an interrupt, so the snapshot must include the interrupt.
@@ -141,17 +130,28 @@ public sealed class RzxRecorder(Emulator emulator, SnapshotManager snapshotManag
     /// </summary>
     internal void Restart()
     {
-        _isInterruptPending = false;
+        _pendingBoundary = null;
 
-        EndFrame(TotalFetches, _inValues.Count);
+        TryWriteRzxFrame(CurrentBoundary);
         AddSnapshot();
     }
 
     internal void PortRead(byte value) => _inValues.Add(value);
 
-    private bool EndFrame(long endFetches, int inCount)
+    private void WriteFrameAtPendingBoundary()
     {
-        var fetches = endFetches - _rzxFrameStartFetches;
+        if (_pendingBoundary is not { } boundary)
+        {
+            return;
+        }
+
+        TryWriteRzxFrame(boundary);
+        _pendingBoundary = null;
+    }
+
+    private bool TryWriteRzxFrame(FrameBoundary boundary)
+    {
+        var fetches = boundary.TotalFetches - _rzxFrameStartFetches;
 
         if (fetches <= 0)
         {
@@ -159,11 +159,11 @@ public sealed class RzxRecorder(Emulator emulator, SnapshotManager snapshotManag
         }
 
         var frame = new RecordingFrame { FetchCounter = (Word)fetches };
-        frame.InValues.AddRange(_inValues.GetRange(0, inCount));
+        frame.InValues.AddRange(_inValues.GetRange(0, boundary.PortReadCount));
 
-        _inValues.RemoveRange(0, inCount);
+        _inValues.RemoveRange(0, boundary.PortReadCount);
         _currentSnapshot?.Recording.Frames.Add(frame);
-        _rzxFrameStartFetches = endFetches;
+        _rzxFrameStartFetches = boundary.TotalFetches;
 
         return true;
     }
@@ -185,4 +185,6 @@ public sealed class RzxRecorder(Emulator emulator, SnapshotManager snapshotManag
         _rzxFrameStartFetches = TotalFetches;
         _inValues.Clear();
     }
+
+    private readonly record struct FrameBoundary(long TotalFetches, int PortReadCount);
 }
