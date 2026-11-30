@@ -61,7 +61,6 @@
 
         <Button
             ToolTip.Tip="Quick Load"
-            Margin="0 0 20 0"
             Command="{Binding QuickLoadCommand}">
             <material:MaterialIcon Kind="TransferRight"/>
         </Button>
@@ -94,7 +93,6 @@
 
         <ToggleButton
             ToolTip.Tip="Pause"
-            Margin="0 20 0 0"
             Name="PauseButton"
             IsChecked="{Binding IsPaused, Mode=OneWay}"
             Command="{Binding TogglePauseCommand}">
@@ -147,14 +145,12 @@
         <ToggleButton
             ToolTip.Tip="Toggle Full Screen"
             IsChecked="{Binding $parent[Window].WindowState, Converter={StaticResource ValueEqualityConverter}, ConverterParameter={x:Static WindowState.FullScreen}}"
-            Margin="0,10,0,0"
             Command="{Binding ToggleFullScreenCommand}">
             <material:MaterialIcon Kind="Fullscreen"/>
         </ToggleButton>
 
         <Button
             ToolTip.Tip="Preferences"
-            Margin="0,10,0,0"
             Command="{Binding ShowPreferencesViewCommand}">
             <material:MaterialIcon Kind="Settings"/>
         </Button>
