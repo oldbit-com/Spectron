@@ -224,6 +224,9 @@ partial class MainViewModel
 
         using var stream = File.Create(fileName);
         rzxFile.Save(stream);
+
+        NotificationManager.Show($"Recording complete: {fileName}",
+            NotificationType.Success, TimeSpan.FromSeconds(5));
     }
 
     partial void OnRecordingStatusChanged(RecordingStatus value) =>
