@@ -184,6 +184,8 @@ public partial class MainViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanStartRzxRecording))]
     [NotifyPropertyChangedFor(nameof(CanStopRzxRecording))]
+    [NotifyPropertyChangedFor(nameof(CanSetTapeLoadSpeed))]
+    [NotifyPropertyChangedFor(nameof(CanSetClockMultiplier))]
     [NotifyCanExecuteChangedFor(nameof(StartRzxRecordingCommand))]
     [NotifyCanExecuteChangedFor(nameof(StopRzxRecordingCommand))]
     public partial RecordingStatus RzxRecordingStatus { get; set; } = RecordingStatus.None;
@@ -269,7 +271,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
     [RelayCommand]
     private void SetEmulationSpeed(int emulationSpeed) => EmulationSpeed = emulationSpeed;
 
-    [RelayCommand]
+    [RelayCommand(CanExecute = nameof(CanSetClockMultiplier))]
     private void SetClockMultiplier(int clockMultiplier) => ClockMultiplier = clockMultiplier;
 
     [RelayCommand]
@@ -289,6 +291,8 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
     [RelayCommand]
     private void HardReset() => HandleMachineReset(hardReset: true);
+
+    public bool CanSetClockMultiplier => RzxRecordingStatus == RecordingStatus.None;
 
     // Tools
     [RelayCommand(CanExecute = nameof(CanStartRecording))]
@@ -339,8 +343,10 @@ public partial class MainViewModel : ObservableObject, IDisposable
     private void ShowFavoritesView() => OpenFavoritesWindow();
 
     // Tape
-    [RelayCommand]
+    [RelayCommand(CanExecute = nameof(CanSetTapeLoadSpeed))]
     private void SetTapeLoadSpeed(TapeSpeed tapeSpeed) => TapeLoadSpeed = tapeSpeed;
+
+    public bool CanSetTapeLoadSpeed => RzxRecordingStatus == RecordingStatus.None;
 
     // Debug
     [RelayCommand]

@@ -185,6 +185,18 @@ partial class MainViewModel
 
     private async Task HandleStopRzxRecording()
     {
+        try
+        {
+            SavePendingRzxRecording();
+        }
+        catch (Exception ex)
+        {
+            await _messageDialogs.Error(ex.Message);
+        }
+    }
+
+    private void SavePendingRzxRecording()
+    {
         RzxRecordingStatus = RecordingStatus.None;
 
         if (Emulator?.RzxRecorder == null)
@@ -192,19 +204,11 @@ partial class MainViewModel
             return;
         }
 
-        try
-        {
-            var fileName = Emulator.RzxRecorder.FileName;
-            var rzxFile = Emulator.RzxRecorder.Stop();
+        var fileName = Emulator.RzxRecorder.FileName;
+        var rzxFile = Emulator.RzxRecorder.Stop();
 
-            await using var stream = File.Create(fileName);
-            rzxFile.Save(stream);
-        }
-        catch (Exception ex)
-        {
-            await _messageDialogs.Error(ex.Message);
-        }
-
+        using var stream = File.Create(fileName);
+        rzxFile.Save(stream);
     }
 
     partial void OnRecordingStatusChanged(RecordingStatus value) =>

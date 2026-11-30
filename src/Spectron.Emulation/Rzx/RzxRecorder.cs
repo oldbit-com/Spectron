@@ -158,7 +158,7 @@ public sealed class RzxRecorder(Emulator emulator, SnapshotManager snapshotManag
             return false;
         }
 
-        var frame = new RecordingFrame { FetchCounter = (Word)fetches };
+        var frame = new RecordingFrame { FetchCounter = (Word)Math.Min(fetches, Word.MaxValue) };
         frame.InValues.AddRange(_inValues.GetRange(0, boundary.PortReadCount));
 
         _inValues.RemoveRange(0, boundary.PortReadCount);

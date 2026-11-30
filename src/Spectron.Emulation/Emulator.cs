@@ -176,8 +176,6 @@ public sealed class Emulator
 
     public void Shutdown(bool isAppClosing = false)
     {
-        RzxRecorder?.Stop();
-
         AudioManager.Stop();
         _emulationTimer.Stop();
         _emulationTimer.Dispose();

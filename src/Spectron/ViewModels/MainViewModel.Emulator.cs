@@ -183,6 +183,8 @@ partial class MainViewModel
             return;
         }
 
+        SavePendingRzxRecording();
+
         Emulator.Shutdown();
         Emulator.FrameCompleted -= EmulatorFrameCompleted;
         Emulator.ExecutionStopped -= EmulatorExecutionStopped;
