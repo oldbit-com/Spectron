@@ -53,7 +53,7 @@
 
     <Grid RowDefinitions="*,50">
         <TabControl TabStripPlacement="Left">
-            <TabItem Header="General">
+            <TabItem Header="General" MinWidth="125">
                 <Border Classes="Tab">
                     <StackPanel>
                         <controls:HeaderSeparator Text="Display"/>
@@ -84,7 +84,7 @@
                 </Border>
             </TabItem>
 
-            <TabItem Header="Emulator">
+            <TabItem Header="Emulator" MinWidth="125">
                 <Border Classes="Tab">
                     <TabControl TabStripPlacement="Top">
                         <TabItem Header="Hardware">
@@ -241,7 +241,7 @@
                 </Border>
             </TabItem>
 
-            <TabItem Header="Audio">
+            <TabItem Header="Audio" MinWidth="125">
                 <Border Classes="Tab">
                     <StackPanel>
                         <controls:HeaderSeparator Text="Beeper"/>
@@ -258,7 +258,7 @@
                 </Border>
             </TabItem>
 
-            <TabItem Header="Input">
+            <TabItem Header="Input" MinWidth="125">
                 <Border Classes="Tab">
                     <TabControl TabStripPlacement="Top">
                         <TabItem Header="Keyboard">
@@ -420,7 +420,7 @@
                 </Border>
             </TabItem>
 
-            <TabItem Header="Time Machine">
+            <TabItem Header="Time Machine" MinWidth="125">
                 <Border Classes="Tab">
                     <StackPanel>
                         <CheckBox
@@ -482,7 +482,7 @@
                 </Border>
             </TabItem>
 
-            <TabItem Header="Tape">
+            <TabItem Header="Tape" MinWidth="125">
                 <Border Classes="Tab">
                     <StackPanel>
                         <controls:HeaderSeparator Text="Tape loading"/>
@@ -546,7 +546,7 @@
                 </Border>
             </TabItem>
 
-            <TabItem Header="Recording">
+            <TabItem Header="Recording" MinWidth="125">
                 <Border Classes="Tab">
                     <StackPanel>
                         <controls:HeaderSeparator Text="FFmpeg"/>
@@ -633,7 +633,7 @@
                 </Border>
             </TabItem>
 
-            <TabItem Header="Debugger">
+            <TabItem Header="Debugger" MinWidth="125">
                 <Border Classes="Tab">
                     <StackPanel>
                         <controls:HeaderSeparator Text="Defaults"/>
