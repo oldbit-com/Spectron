@@ -53,9 +53,9 @@ public class MainViewModelTests : IDisposable
         _viewModel.Title.ShouldBe("Spectron - ZX Spectrum Emulator");
         _viewModel.WindowState.ShouldBe(WindowState.Normal);
         _viewModel.IsFullScreen.ShouldBeFalse();
-        _viewModel.RecordingStatus.ShouldBe(RecordingStatus.None);
-        _viewModel.CanStartRecording.ShouldBeTrue();
-        _viewModel.CanStopRecording.ShouldBeFalse();
+        _viewModel.AvRecordingStatus.ShouldBe(RecordingStatus.None);
+        _viewModel.CanStartAvRecording.ShouldBeTrue();
+        _viewModel.CanStopAvRecording.ShouldBeFalse();
         _viewModel.MouseCursor.ShouldBe(MouseCursors.Default);
         _viewModel.IsInterface1Enabled.ShouldBeFalse();
         _viewModel.IsBeta128Enabled.ShouldBeFalse();

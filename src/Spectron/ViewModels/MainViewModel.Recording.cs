@@ -48,7 +48,7 @@ partial class MainViewModel
 
                 _mediaRecorder.Start();
 
-                RecordingStatus = RecordingStatus.Recording;
+                AvRecordingStatus = RecordingStatus.Recording;
             }
         }
         catch (Exception ex)
@@ -92,7 +92,7 @@ partial class MainViewModel
 
                 _mediaRecorder.Start();
 
-                RecordingStatus = RecordingStatus.Recording;
+                AvRecordingStatus = RecordingStatus.Recording;
             }
         }
         catch (Exception ex)
@@ -108,26 +108,26 @@ partial class MainViewModel
         }
     }
 
-    private void HandleStopRecording()
+    private void HandleAvStopRecording()
     {
         if (_mediaRecorder == null)
         {
-            RecordingStatus = RecordingStatus.None;
+            AvRecordingStatus = RecordingStatus.None;
             return;
         }
 
-        if (RecordingStatus != RecordingStatus.Recording)
+        if (AvRecordingStatus != RecordingStatus.Recording)
         {
             return;
         }
 
-        RecordingStatus = RecordingStatus.Processing;
+        AvRecordingStatus = RecordingStatus.Processing;
 
         _mediaRecorder.StartProcess(result =>
         {
             Dispatcher.UIThread.InvokeAsync(() =>
             {
-                RecordingStatus = RecordingStatus.None;
+                AvRecordingStatus = RecordingStatus.None;
 
                 NotificationManager.Show(new Notification(
                     result.ISucccess ? "Done!" : "Error!",
@@ -229,8 +229,8 @@ partial class MainViewModel
             NotificationType.Success, TimeSpan.FromSeconds(5));
     }
 
-    partial void OnRecordingStatusChanged(RecordingStatus value) =>
-        StatusBarViewModel.RecordingStatus = value;
+    partial void OnAvRecordingStatusChanged(RecordingStatus value) =>
+        StatusBarViewModel.AvRecordingStatus = value;
 
     partial void OnRzxRecordingStatusChanged(RecordingStatus value) =>
         StatusBarViewModel.RzxRecordingStatus = value;

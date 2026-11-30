@@ -170,18 +170,18 @@ public partial class MainViewModel : ObservableObject, IDisposable
     public partial string Title { get; set; } = DefaultTitle;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(CanStartRecording))]
-    [NotifyPropertyChangedFor(nameof(CanStopRecording))]
+    [NotifyPropertyChangedFor(nameof(CanStartAvRecording))]
+    [NotifyPropertyChangedFor(nameof(CanStopAvRecording))]
     [NotifyCanExecuteChangedFor(nameof(StartAudioRecordingCommand))]
     [NotifyCanExecuteChangedFor(nameof(StartVideoRecordingCommand))]
-    [NotifyCanExecuteChangedFor(nameof(StopRecordingCommand))]
-    public partial RecordingStatus RecordingStatus { get; set; } = RecordingStatus.None;
+    [NotifyCanExecuteChangedFor(nameof(StopAvRecordingCommand))]
+    public partial RecordingStatus AvRecordingStatus { get; set; } = RecordingStatus.None;
 
-    public bool CanStartRecording =>
-        RecordingStatus == RecordingStatus.None &&
+    public bool CanStartAvRecording =>
+        AvRecordingStatus == RecordingStatus.None &&
         RzxRecordingStatus == RecordingStatus.None;
 
-    public bool CanStopRecording => RecordingStatus == RecordingStatus.Recording;
+    public bool CanStopAvRecording => AvRecordingStatus == RecordingStatus.Recording;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanStartRzxRecording))]
@@ -197,7 +197,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
     public partial RecordingStatus RzxRecordingStatus { get; set; } = RecordingStatus.None;
 
     public bool CanStartRzxRecording =>
-        RecordingStatus == RecordingStatus.None &&
+        AvRecordingStatus == RecordingStatus.None &&
         RzxRecordingStatus == RecordingStatus.None;
 
     public bool CanStopRzxRecording => RzxRecordingStatus == RecordingStatus.Recording;
@@ -303,14 +303,14 @@ public partial class MainViewModel : ObservableObject, IDisposable
     public bool CanSetClockMultiplier => RzxRecordingStatus == RecordingStatus.None;
 
     // Tools
-    [RelayCommand(CanExecute = nameof(CanStartRecording))]
+    [RelayCommand(CanExecute = nameof(CanStartAvRecording))]
     private async Task StartAudioRecording() => await HandleStartAudioRecordingAsync();
 
-    [RelayCommand(CanExecute = nameof(CanStartRecording))]
+    [RelayCommand(CanExecute = nameof(CanStartAvRecording))]
     private async Task StartVideoRecording() => await HandleStartVideoRecordingAsync();
 
-    [RelayCommand(CanExecute = nameof(CanStopRecording))]
-    private void StopRecording() => HandleStopRecording();
+    [RelayCommand(CanExecute = nameof(CanStopAvRecording))]
+    private void StopAvRecording() => HandleAvStopRecording();
 
     [RelayCommand(CanExecute = nameof(CanStartRzxRecording))]
     private async Task StartRzxRecording() => await HandleStartRzxRecording();

@@ -13,7 +13,7 @@ namespace OldBit.Spectron.ViewModels;
 public partial class StatusBarViewModel : ObservableObject
 {
     [ObservableProperty]
-    public partial RecordingStatus RecordingStatus { get; set; } = RecordingStatus.None;
+    public partial RecordingStatus AvRecordingStatus { get; set; } = RecordingStatus.None;
 
     [ObservableProperty]
     public partial RecordingStatus RzxRecordingStatus { get; set; } = RecordingStatus.None;
@@ -121,7 +121,7 @@ public partial class StatusBarViewModel : ObservableObject
         _timer.Elapsed += UpdateRecordingTime;
     }
 
-    partial void OnRecordingStatusChanged(RecordingStatus value)
+    partial void OnAvRecordingStatusChanged(RecordingStatus value)
     {
         switch (value)
         {

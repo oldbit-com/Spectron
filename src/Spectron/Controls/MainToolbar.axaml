@@ -72,7 +72,7 @@
             <material:MaterialIcon Kind="Record" Foreground="Red"/>
             <Button.IsVisible>
                 <MultiBinding Converter="{x:Static BoolConverters.And}">
-                    <Binding Path="RecordingStatus" Converter="{StaticResource ValueEqualityConverter}" ConverterParameter="{x:Static models:RecordingStatus.None}"/>
+                    <Binding Path="AvRecordingStatus" Converter="{StaticResource ValueEqualityConverter}" ConverterParameter="{x:Static models:RecordingStatus.None}"/>
                     <Binding Path="RzxRecordingStatus" Converter="{StaticResource ValueEqualityConverter}" ConverterParameter="{x:Static models:RecordingStatus.None}"/>
                 </MultiBinding>
             </Button.IsVisible>
@@ -80,8 +80,8 @@
 
         <Button
             ToolTip.Tip="Stop Recording"
-            IsVisible="{Binding RecordingStatus}"
-            Command="{Binding StopRecordingCommand}">
+            IsVisible="{Binding AvRecordingStatus}"
+            Command="{Binding StopAvRecordingCommand}">
             <material:MaterialIcon Kind="Stop" Foreground="Red"/>
         </Button>
 

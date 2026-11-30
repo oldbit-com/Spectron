@@ -141,7 +141,7 @@
         <MenuItem Header="_Tools" Padding="10 0 10 0" Focusable="False">
             <MenuItem Header="Record Audio Only..." Command="{Binding StartAudioRecordingCommand}"/>
             <MenuItem Header="Record Audio and Video..." Command="{Binding StartVideoRecordingCommand}"/>
-            <MenuItem Header="Stop Recording" Command="{Binding StopRecordingCommand}"/>
+            <MenuItem Header="Stop Recording" Command="{Binding StopAvRecordingCommand}"/>
             <MenuItem Header="-"/>
             <MenuItem Header="Record RZX..." Command="{Binding StartRzxRecordingCommand}"/>
             <MenuItem Header="Stop RZX Recording" Command="{Binding StopRzxRecordingCommand}"/>
