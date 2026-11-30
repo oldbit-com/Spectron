@@ -143,7 +143,7 @@
                     <Button Grid.Column="2"
                             Command="{Binding GetFileCommand}"
                             Height="30" Width="30" Margin="5 0 0 0">
-                        <material:MaterialIcon Kind="FolderStar"/>
+                        <material:MaterialIcon Kind="FolderStar" Height="15" Width="15"/>
                     </Button>
                 </Grid>
                 <Grid IsVisible="{Binding IsTapeFile}">
