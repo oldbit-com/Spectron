@@ -68,7 +68,7 @@
 
             <StackPanel
                 Orientation="Horizontal"
-                IsVisible="{Binding !!RecordingStatus}">
+                IsVisible="{Binding !!AvRecordingStatus}">
 
                 <material:MaterialIcon
                     Classes="AnimateRecord"

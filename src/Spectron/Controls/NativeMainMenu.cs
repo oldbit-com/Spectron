@@ -473,7 +473,7 @@ public sealed class NativeMainMenu
 
             new NativeMenuItem("Stop Recording")
             {
-                Command = _viewModel.StopRecordingCommand,
+                Command = _viewModel.StopAvRecordingCommand,
             },
 
             new NativeMenuItemSeparator(),
