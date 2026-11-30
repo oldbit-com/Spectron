@@ -195,6 +195,21 @@ partial class MainViewModel
         }
     }
 
+    private void TrySavePendingRzxRecording()
+    {
+        try
+        {
+            SavePendingRzxRecording();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Failed to save RZX recording");
+
+            NotificationManager.Show($"Failed to save RZX recording: {ex.Message}",
+                NotificationType.Error, TimeSpan.FromSeconds(10));
+        }
+    }
+
     private void SavePendingRzxRecording()
     {
         RzxRecordingStatus = RecordingStatus.None;

@@ -222,6 +222,7 @@ partial class MainViewModel
         args.Cancel = true;
 
         await StopMcpServerAsync();
+        await HandleStopRzxRecording();
 
         Emulator?.Shutdown(isAppClosing: true);
         _frameRateCalculator.Dispose();

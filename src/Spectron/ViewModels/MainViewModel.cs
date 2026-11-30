@@ -192,6 +192,8 @@ public partial class MainViewModel : ObservableObject, IDisposable
     [NotifyCanExecuteChangedFor(nameof(StopRzxRecordingCommand))]
     [NotifyCanExecuteChangedFor(nameof(StartAudioRecordingCommand))]
     [NotifyCanExecuteChangedFor(nameof(StartVideoRecordingCommand))]
+    [NotifyCanExecuteChangedFor(nameof(SetTapeLoadSpeedCommand))]
+    [NotifyCanExecuteChangedFor(nameof(SetClockMultiplierCommand))]
     public partial RecordingStatus RzxRecordingStatus { get; set; } = RecordingStatus.None;
 
     public bool CanStartRzxRecording =>
