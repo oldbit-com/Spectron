@@ -61,7 +61,6 @@
 
         <Button
             ToolTip.Tip="Quick Load"
-            Margin="0 0 20 0"
             Command="{Binding QuickLoadCommand}">
             <material:MaterialIcon Kind="TransferRight"/>
         </Button>
