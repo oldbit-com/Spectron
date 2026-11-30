@@ -56,7 +56,7 @@
                 <TreeDataTemplate ItemsSource="{Binding Nodes}">
                     <Grid>
                         <StackPanel Orientation="Horizontal">
-                            <material:MaterialIcon Kind="FolderOutline">
+                            <material:MaterialIcon Kind="FolderOutline" Height="20" Width="20">
                                 <material:MaterialIcon.IsVisible>
                                     <MultiBinding Converter="{x:Static BoolConverters.And}">
                                         <Binding Path="IsFolder"/>
@@ -65,7 +65,7 @@
                                 </material:MaterialIcon.IsVisible>
                             </material:MaterialIcon>
 
-                            <material:MaterialIcon Kind="Favorite">
+                            <material:MaterialIcon Kind="FavoriteOutline" Height="20" Width="20">
                                 <material:MaterialIcon.IsVisible>
                                     <MultiBinding Converter="{x:Static BoolConverters.And}">
                                         <Binding Path="IsFolder"/>
