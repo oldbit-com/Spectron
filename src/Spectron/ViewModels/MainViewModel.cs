@@ -177,9 +177,11 @@ public partial class MainViewModel : ObservableObject, IDisposable
     [NotifyCanExecuteChangedFor(nameof(StopRecordingCommand))]
     public partial RecordingStatus RecordingStatus { get; set; } = RecordingStatus.None;
 
-    public bool CanStartRecording => RecordingStatus == RecordingStatus.None;
+    public bool CanStartRecording =>
+        RecordingStatus == RecordingStatus.None &&
+        RzxRecordingStatus == RecordingStatus.None;
 
-    public bool CanStopRecording => RecordingStatus != RecordingStatus.None;
+    public bool CanStopRecording => RecordingStatus == RecordingStatus.Recording;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanStartRzxRecording))]
@@ -188,11 +190,15 @@ public partial class MainViewModel : ObservableObject, IDisposable
     [NotifyPropertyChangedFor(nameof(CanSetClockMultiplier))]
     [NotifyCanExecuteChangedFor(nameof(StartRzxRecordingCommand))]
     [NotifyCanExecuteChangedFor(nameof(StopRzxRecordingCommand))]
+    [NotifyCanExecuteChangedFor(nameof(StartAudioRecordingCommand))]
+    [NotifyCanExecuteChangedFor(nameof(StartVideoRecordingCommand))]
     public partial RecordingStatus RzxRecordingStatus { get; set; } = RecordingStatus.None;
 
-    public bool CanStartRzxRecording => RzxRecordingStatus == RecordingStatus.None;
+    public bool CanStartRzxRecording =>
+        RecordingStatus == RecordingStatus.None &&
+        RzxRecordingStatus == RecordingStatus.None;
 
-    public bool CanStopRzxRecording => RzxRecordingStatus != RecordingStatus.None;
+    public bool CanStopRzxRecording => RzxRecordingStatus == RecordingStatus.Recording;
 
     [ObservableProperty]
     public partial int TimeMachineCountdownSeconds { get; set; }
