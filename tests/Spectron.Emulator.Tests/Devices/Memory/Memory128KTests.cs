@@ -135,6 +135,32 @@ public class Memory128KTests
     }
 
     [Fact]
+    public void ShadowRom_WhenUnpagedFromRom0_ShouldSelectRomBank1()
+    {
+        var memory = new Memory128K(_rom128, _rom48);
+        memory.RomBank.ShouldBe(RomBank.Bank0);
+
+        memory.ShadowRom(new RomMemory(new byte[16384]));
+        memory.ShadowRom(null);
+
+        memory.RomBank.ShouldBe(RomBank.Bank1);
+        memory.Rom.ToArray().ShouldBeEquivalentTo(_rom48);
+    }
+
+    [Fact]
+    public void ShadowRom_WhenUnpagedFromRom0_ShouldAllowSwitchingBackToRom0()
+    {
+        var memory = new Memory128K(_rom128, _rom48);
+
+        memory.ShadowRom(new RomMemory(new byte[16384]));
+        memory.ShadowRom(null);
+        memory.SetPagingMode(0b00000000);
+
+        memory.RomBank.ShouldBe(RomBank.Bank0);
+        memory.Rom.ToArray().ShouldBeEquivalentTo(_rom128);
+    }
+
+    [Fact]
     public void Reset_ShouldClearShadowRom()
     {
         var memory = new Memory128K(_rom128, _rom48);
