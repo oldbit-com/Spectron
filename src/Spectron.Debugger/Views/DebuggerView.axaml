@@ -69,7 +69,6 @@
                     <material:MaterialIcon Kind="DebugStepOut" Classes.IsDisabled="{Binding !$parent.IsEnabled}"/>
                 </Button>
             </StackPanel>
-            <Grid/>
         </DockPanel>
 
         <controls:Cpu
