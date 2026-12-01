@@ -21,7 +21,7 @@
                 FontSize="9"/>
         </Border>
 
-        <ListBox Grid.Row="1" ItemsSource="{Binding Items}" Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}">
+        <ListBox Grid.Row="1" ItemsSource="{Binding Items}" Background="{DynamicResource SemiColorFill0}">
             <ListBox.Styles>
                 <Style Selector="ListBoxItem">
                     <Setter Property="Height" Value="20"/>
