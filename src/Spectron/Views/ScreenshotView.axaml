@@ -19,7 +19,7 @@
 
     <Window.Styles>
         <Style Selector="Border:pointerover.current">
-            <Setter Property="BorderBrush" Value="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource SemiColorFill0}"/>
         </Style>
     </Window.Styles>
 
@@ -42,7 +42,7 @@
                     <DataTemplate>
                         <Border
                             Classes="current"
-                            BorderBrush="{DynamicResource SystemAccentColorDark3}"
+                            BorderBrush="{DynamicResource SemiColorPrimaryActive}"
                             BorderThickness="5"
                             CornerRadius="4"
                             Margin="4">

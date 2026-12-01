@@ -14,13 +14,13 @@
                         Text="{TemplateBinding Text}" FontWeight="Medium"
                         FontSize="15"
                         Margin="0 0 -5 0"
-                        Foreground="{DynamicResource SystemControlForegroundChromeGrayBrush}"/>
+                        Foreground="{DynamicResource SemiColorText2}"/>
                     <Border Grid.Column="1"
-                            Height="{DynamicResource MenuFlyoutSeparatorThemeHeight}"
-                            Background="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                            Height="1"
+                            Background="{DynamicResource SemiColorBorder}"
                             HorizontalAlignment="Stretch"
                             Focusable="False"
-                            Margin="{DynamicResource MenuFlyoutSeparatorThemePadding}"/>
+                            Margin="12 0 0 0"/>
                 </Grid>
             </ControlTemplate>
         </Setter>

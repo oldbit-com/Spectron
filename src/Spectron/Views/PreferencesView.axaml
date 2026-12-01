@@ -295,7 +295,7 @@
                                     Grid.Row="2"
                                     Grid.Column="1"
                                     Margin="10"
-                                    Foreground="{DynamicResource SystemControlErrorTextForegroundBrush}"
+                                    Foreground="{DynamicResource SemiColorDanger}"
                                     VerticalAlignment="Stretch"
                                     TextWrapping="Wrap"
                                     Text="{Binding ValidationSummary}"/>

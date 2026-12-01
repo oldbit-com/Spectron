@@ -230,6 +230,7 @@ emulation (`F2`). For the list of tools, client configuration and tips, see the 
 
 ### Resources
 - [Avalonia UI](https://avaloniaui.net/)
+- [Semi.Avalonia](https://github.com/irihitech/Semi.Avalonia)
 - [FFmpeg wrapper](https://github.com/rosenbjerg/FFMpegCore)
 - [Material Icons](https://github.com/SKProCH/Material.Icons)
 - [ZXDB](https://github.com/zxdb/ZXDB)

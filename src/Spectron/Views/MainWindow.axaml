@@ -125,7 +125,7 @@
                     </Border>
 
                     <Border
-                        Background="{DynamicResource ButtonBackground}"
+                        Background="{DynamicResource ButtonDefaultBackground}"
                         Opacity=".25" Padding="20"
                         CornerRadius="10"
                         IsVisible="{Binding IsPauseOverlayVisible}"

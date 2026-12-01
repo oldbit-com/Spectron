@@ -119,7 +119,7 @@
 
         </TreeView>
 
-        <GridSplitter Grid.Column="1" Background="{DynamicResource SystemChromeLowColor}" Margin="2" ResizeDirection="Columns"/>
+        <GridSplitter Grid.Column="1" Background="{DynamicResource SemiColorBorder}" Margin="2" ResizeDirection="Columns"/>
 
         <Grid Grid.Column="2" Margin="15"
               IsVisible="{Binding Converter={x:Static ObjectConverters.IsNotNull}}"

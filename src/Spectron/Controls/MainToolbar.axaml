@@ -21,22 +21,22 @@
             <Setter Property="Focusable" Value="False"/>
             <Setter Property="Height" Value="30"/>
             <Setter Property="Width" Value="30"/>
-            <Setter Property="Background" Value="{DynamicResource SystemAltLowColor}"/>
+            <Setter Property="Background" Value="Transparent"/>
         </Style>
         <Style Selector="ToggleButton">
             <Setter Property="IsTabStop" Value="False"/>
             <Setter Property="Focusable" Value="False"/>
             <Setter Property="Height" Value="30"/>
             <Setter Property="Width" Value="30"/>
-            <Setter Property="Background" Value="{DynamicResource SystemAltLowColor}"/>
+            <Setter Property="Background" Value="Transparent"/>
         </Style>
         <Style Selector="Path">
-            <Setter Property="Fill" Value="{DynamicResource ButtonForeground}"/>
+            <Setter Property="Fill" Value="{DynamicResource SemiColorText1}"/>
         </Style>
         <Style Selector="material|MaterialIcon">
             <Setter Property="Width" Value="15"/>
             <Setter Property="Height" Value="15"/>
-            <Setter Property="Foreground" Value="{DynamicResource SystemBaseMediumLowColor}"/>
+            <Setter Property="Foreground" Value="{DynamicResource SemiColorText2}"/>
         </Style>
     </UserControl.Styles>
 

@@ -21,7 +21,7 @@
             <Setter Property="Width" Value="16"/>
             <Setter Property="Height" Value="16"/>
             <Setter Property="Stretch" Value="Uniform"/>
-            <Setter Property="Fill" Value="{DynamicResource ButtonForeground}"/>
+            <Setter Property="Fill" Value="{DynamicResource SemiColorText1}"/>
         </Style>
         <Style Selector="Button.Icon">
             <Setter Property="Width" Value="30"/>
@@ -49,7 +49,7 @@
             CanUserSortColumns="False"
             CanUserResizeColumns="True"
             BorderThickness="2"
-            BorderBrush="{DynamicResource DataGridGridLinesBrush}"
+            BorderBrush="{DynamicResource SemiColorBorder}"
             DoubleTapped="InputElement_OnDoubleTapped">
 
             <DataGrid.Styles>
@@ -65,7 +65,7 @@
                 <DataGridTemplateColumn Width="25" CanUserResize="False">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <Path Data="M2 2 L10 10 L2 18 Z" IsVisible="{Binding IsSelected}" Fill="{StaticResource ButtonBackground}" Margin="4 0 0 4"  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <Path Data="M2 2 L10 10 L2 18 Z" IsVisible="{Binding IsSelected}" Fill="{DynamicResource ButtonDefaultBackground}" Margin="4 0 0 4"  HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>

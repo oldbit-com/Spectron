@@ -19,7 +19,7 @@
                   GridLinesVisibility="All"
                   BorderThickness="2"
                   RowHeight="40"
-                  BorderBrush="{DynamicResource DataGridGridLinesBrush}"
+                  BorderBrush="{DynamicResource SemiColorBorder}"
                   SelectedItem="{Binding SelectedMapping}"
                   CanUserSortColumns="False">
             <DataGrid.Styles>
@@ -62,7 +62,7 @@
                                                    VerticalAlignment="Center"
                                                    FontSize="15"
                                                    Margin="0 0 -5 0"
-                                                   Foreground="{DynamicResource SystemControlForegroundChromeGrayBrush}" />
+                                                   Foreground="{DynamicResource SemiColorText2}" />
                                     </DataTemplate>
                                     <DataTemplate DataType="viewModels:GamepadActionMappingItem">
                                         <TextBlock Text="{Binding Name}" />

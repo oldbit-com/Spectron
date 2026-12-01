@@ -106,7 +106,7 @@
                                 <StackPanel Grid.Column="1" Grid.ColumnSpan="2" Orientation="Vertical" Margin="10,0,0,0">
                                     <TextBlock
                                         Text="{Binding Name}"
-                                        Foreground="{DynamicResource SystemAccentColor}"
+                                        Foreground="{DynamicResource SemiColorPrimary}"
                                         FontWeight="Bold"
                                         FontSize="16"
                                         Margin="0,0,0,10"/>
@@ -156,7 +156,7 @@
                     RowDefinitions="208,*" Margin="10"
                     IsVisible="{Binding ., Converter={x:Static ObjectConverters.IsNotNull}}">
 
-                    <Border Height="208" Width="273" CornerRadius="10" ClipToBounds="True" Padding="16" Background="{DynamicResource SystemAccentColor}" >
+                    <Border Height="208" Width="273" CornerRadius="10" ClipToBounds="True" Padding="16" Background="{DynamicResource SemiColorPrimary}" >
                         <scr:ScrImage Height="192" Width="256" Data="{Binding ScreenData}"/>
                     </Border>
 
@@ -165,7 +165,7 @@
                             Text="{Binding Name}"
                             FontSize="18"
                             Margin="0,10,0,10"
-                            Foreground="{DynamicResource SystemAccentColor}"
+                            Foreground="{DynamicResource SemiColorPrimary}"
                             TextAlignment="Center"
                             TextWrapping="WrapWithOverflow"/>
                         <Grid ColumnDefinitions="70,*">
