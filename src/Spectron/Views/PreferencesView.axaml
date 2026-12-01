@@ -26,7 +26,6 @@
     <Window.Styles>
         <Style Selector="Border.Tab">
             <Setter Property="Padding" Value="10" />
-            <Setter Property="Background" Value="{DynamicResource SystemChromeMediumColor}"/>
         </Style>
         <Style Selector="RadioButton.Center">
             <Setter Property="Padding" Value="8 2 0 0" />
@@ -420,12 +419,13 @@
                     <StackPanel>
                         <CheckBox
                             x:Name="TimeMachineEnabled"
+                            Margin="0 0 0 10"
                             IsChecked="{Binding IsTimeMachineEnabled}"
                             Content="Enable Time Machine"
                             Classes="Center"/>
 
                         <Grid ColumnDefinitions="100,*">
-                            <TextBlock Text="Length" VerticalAlignment="Center" Padding="0 0 0 10"/>
+                            <TextBlock Text="Duration" VerticalAlignment="Top"/>
                             <StackPanel Grid.Column="1">
                                 <Slider
                                     x:Name="TimeMachineDuration"
@@ -437,13 +437,14 @@
                                     TickPlacement="BottomRight"
                                     IsEnabled="{Binding #TimeMachineEnabled.IsChecked}"/>
                                 <TextBlock
-                                    Text="{Binding #TimeMachineDuration.Value, StringFormat='Last {0} seconds'}"
+                                    Text="{Binding #TimeMachineDuration.Value, StringFormat='Remember last {0}s'}"
+                                    Opacity="0.6"
                                     HorizontalAlignment="Center"/>
                             </StackPanel>
                         </Grid>
 
-                        <Grid ColumnDefinitions="100,*">
-                            <TextBlock Text="Frequency" VerticalAlignment="Center" Padding="0 0 0 10"/>
+                        <Grid ColumnDefinitions="100,*" Margin="0 10 0 0">
+                            <TextBlock Text="Frequency" VerticalAlignment="Top"/>
                             <StackPanel Grid.Column="1">
                                 <Slider
                                     x:Name="TimeMachineInterval"
@@ -455,7 +456,8 @@
                                     TickPlacement="BottomRight"
                                     IsEnabled="{Binding #TimeMachineEnabled.IsChecked}"/>
                                 <TextBlock
-                                    Text="{Binding #TimeMachineInterval.Value, StringFormat='Snapshot Every {0} s'}"
+                                    Text="{Binding #TimeMachineInterval.Value, StringFormat='Snapshot every {0}s'}"
+                                    Opacity="0.6"
                                     HorizontalAlignment="Center"/>
                             </StackPanel>
                         </Grid>
