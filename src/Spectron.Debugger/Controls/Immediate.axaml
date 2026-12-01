@@ -34,6 +34,8 @@
                  FontFamily="{StaticResource VT220}"
                  Text="{Binding OutputText}"
                  Foreground="{DynamicResource VT220Brush}"
+                 VerticalAlignment="Stretch"
+                 VerticalContentAlignment="Top"
                  FontSize="16"
                  Margin="0 0 0 5"
                  IsReadOnly="True"/>
