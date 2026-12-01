@@ -18,7 +18,7 @@
                 FontSize="9"/>
         </Border>
 
-        <ListBox Grid.Row="1" ItemsSource="{Binding CodeLines}" Name="ListBox" DoubleTapped="ListBox_OnDoubleTapped">
+        <ListBox Grid.Row="1" ItemsSource="{Binding CodeLines}" Name="ListBox" DoubleTapped="ListBox_OnDoubleTapped" Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}">
             <ListBox.Styles>
                 <Style Selector="ListBoxItem">
                     <Setter Property="Height" Value="18"/>
