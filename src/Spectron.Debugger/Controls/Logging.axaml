@@ -7,10 +7,10 @@
              mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="200"
              x:Class="OldBit.Spectron.Debugger.Controls.Logging">
 
-    <Grid RowDefinitions="40,40,40" VerticalAlignment="Center">
-        <Grid VerticalAlignment="Top" ColumnDefinitions="105,*">
-           <Button Content="Select Log File" Command="{Binding SelectLogFileFileCommand}"/>
-           <TextBox Grid.Column="1" Text="{Binding LogFilePath}" Margin="10 0 0 0" IsReadOnly="True"/>
+    <Grid RowDefinitions="Auto,40,40" VerticalAlignment="Center">
+        <Grid ColumnDefinitions="Auto,*">
+            <Button Content="Select Log File" Command="{Binding SelectLogFileFileCommand}"/>
+            <TextBox Grid.Column="1" Text="{Binding LogFilePath}" Margin="10 0 0 0" IsReadOnly="True" VerticalContentAlignment="Center"/>
         </Grid>
 
         <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Left">
