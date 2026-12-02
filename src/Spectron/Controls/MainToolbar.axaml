@@ -101,10 +101,10 @@
 
             <Interaction.Behaviors>
                 <DataTriggerBehavior Binding="{Binding $parent[ToggleButton].IsChecked}" Value="{x:True}">
-                    <ChangePropertyAction TargetObject="PauseButton" PropertyName="ToolTip.Tip" Value="Resume"/>
+                    <ChangePropertyAction TargetObject="PauseButton" PropertyName="ToolTip.Tip" Value="{Binding Source={x:Static input:KeyGestures.Pause}, StringFormat='Resume [{0:p}]'}"/>
                 </DataTriggerBehavior>
                 <DataTriggerBehavior Binding="{Binding $parent[ToggleButton].IsChecked}" Value="{x:False}">
-                    <ChangePropertyAction TargetObject="PauseButton" PropertyName="ToolTip.Tip" Value="Pause"/>
+                    <ChangePropertyAction TargetObject="PauseButton" PropertyName="ToolTip.Tip" Value="{Binding Source={x:Static input:KeyGestures.Pause}, StringFormat='Pause [{0:p}]'}"/>
                 </DataTriggerBehavior>
             </Interaction.Behaviors>
         </ToggleButton>
