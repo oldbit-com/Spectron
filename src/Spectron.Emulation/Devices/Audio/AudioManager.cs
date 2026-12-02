@@ -139,20 +139,24 @@ public sealed class AudioManager
             int? sampleL = null;
             int? sampleR = null;
 
-            if (IsAySupported && Ay.ChannelA.Samples.Count > i)
+            if (IsAySupported && Ay.ChannelA.Samples.Count > 0)
             {
+                // The beeper and the AY count their samples separately, so a frame can end with one more beeper
+                // sample than AY samples.
+                var count = Math.Min(i, Ay.ChannelA.Samples.Count - 1);
+
                 switch (StereoMode)
                 {
                     case StereoMode.Mono:
-                        sample = MonoMix(sample, Ay.ChannelA.Samples[i], Ay.ChannelB.Samples[i], Ay.ChannelC.Samples[i]);
+                        sample = MonoMix(sample, Ay.ChannelA.Samples[count], Ay.ChannelB.Samples[count], Ay.ChannelC.Samples[count]);
                         break;
 
                     case StereoMode.StereoABC:
-                        (sampleL, sampleR) = StereoMix(sample, Ay.ChannelA.Samples[i], Ay.ChannelB.Samples[i], Ay.ChannelC.Samples[i]);
+                        (sampleL, sampleR) = StereoMix(sample, Ay.ChannelA.Samples[count], Ay.ChannelB.Samples[count], Ay.ChannelC.Samples[count]);
                         break;
 
                     case StereoMode.StereoACB:
-                        (sampleL, sampleR) = StereoMix(sample, Ay.ChannelA.Samples[i], Ay.ChannelC.Samples[i], Ay.ChannelB.Samples[i]);
+                        (sampleL, sampleR) = StereoMix(sample, Ay.ChannelA.Samples[count], Ay.ChannelC.Samples[count], Ay.ChannelB.Samples[count]);
                         break;
                 }
             }

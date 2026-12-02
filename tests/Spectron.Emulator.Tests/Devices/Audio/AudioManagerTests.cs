@@ -17,4 +17,55 @@ public class AudioManagerTests
         audionManager.IsBeeperEnabled.ShouldBeFalse();
         audionManager.IsAyEnabled.ShouldBeFalse();
     }
+
+    [Fact]
+    public void WhenAyHoldsLevel_AndBeeperIsSilent_ShouldMixConstantSamples()
+    {
+        AudioManager.UseSilentAudioPlayer = true;
+
+        var hardware = Hardware.Spectrum128K;
+        var clock = new EmulatorClock(hardware.TicksPerFrame);
+        var audioManager = new AudioManager(clock, null, hardware, port => (port & 0x01) == 0)
+        {
+            IsBeeperEnabled = true,
+            IsAyEnabled = true
+        };
+
+        // Mixer: tone and noise disabled on all channels, volume 15, so the AY sits on a constant level
+        WriteAyRegister(audioManager, 7, 0x3F);
+        WriteAyRegister(audioManager, 8, 15);
+        WriteAyRegister(audioManager, 9, 15);
+        WriteAyRegister(audioManager, 10, 15);
+
+        var samples = new List<short>();
+
+        // The beeper and the AY count samples separately, so some frames end with one more beeper sample.
+        // Those must keep the AY level too.
+        for (var frame = 0; frame < 500; frame++)
+        {
+            audioManager.NewFrame();
+            clock.AddTicks(hardware.TicksPerFrame + frame % 23);
+
+            var audioBuffer = audioManager.EndFrame();
+            clock.NewFrame(hardware.TicksPerFrame);
+
+            for (var i = 0; i < audioBuffer.Count; i += 2)
+            {
+                samples.Add((short)(audioBuffer.Buffer[i] | (audioBuffer.Buffer[i + 1] << 8)));
+            }
+        }
+
+        audioManager.Stop();
+
+        // Each of the three channels is truncated to int, so the mix may differ by up to three.
+        var level = samples[0];
+        level.ShouldBeGreaterThan((short)0);
+        samples.ShouldAllBe(sample => Math.Abs(sample - level) <= 3);
+    }
+
+    private static void WriteAyRegister(AudioManager audioManager, byte register, byte value)
+    {
+        audioManager.Ay.WritePort(0xFFFD, register);
+        audioManager.Ay.WritePort(0xBFFD, value);
+    }
 }
