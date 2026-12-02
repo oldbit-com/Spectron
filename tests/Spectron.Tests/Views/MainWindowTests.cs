@@ -1,5 +1,7 @@
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
+using Avalonia.Input;
+using Avalonia.LogicalTree;
 using CommunityToolkit.Mvvm.Input;
 using OldBit.Spectron.Emulation;
 using OldBit.Spectron.Emulation.Devices.Audio;
@@ -80,6 +82,28 @@ public class MainWindowTests : IDisposable
         _viewModel.StatusBarViewModel.ComputerType.ShouldBe(computerType);
 
         MachineTypeShouldBeChecked(computerName);
+    }
+
+    [AvaloniaFact]
+    public void MenuShortcutsShouldBeBoundToWindow()
+    {
+        var windowGestures = _mainWindow.KeyBindings.Select(binding => binding.Gesture).ToList();
+
+        var menuGestures = _mainWindow.GetLogicalDescendants().OfType<MenuItem>()
+            .Select(item => item.InputGesture)
+            .OfType<KeyGesture>()
+            .ToList();
+
+        menuGestures.ShouldNotBeEmpty();
+        menuGestures.ShouldAllBe(gesture => windowGestures.Contains(gesture));
+    }
+
+    [AvaloniaFact]
+    public void WindowShortcutsShouldBeUnique()
+    {
+        var windowGestures = _mainWindow.KeyBindings.Select(binding => binding.Gesture).ToList();
+
+        windowGestures.ShouldBeUnique();
     }
 
     private void MachineTypeShouldBeChecked(string name)
