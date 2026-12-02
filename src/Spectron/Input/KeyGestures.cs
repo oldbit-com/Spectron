@@ -3,10 +3,6 @@ using Avalonia.Input;
 
 namespace OldBit.Spectron.Input;
 
-/// <summary>
-/// Single source of truth for application keyboard shortcuts. Referenced from XAML
-/// via <c>{x:Static input:KeyGestures.LoadFile}</c> and from code (e.g. native menu).
-/// </summary>
 public static class KeyGestures
 {
     private static bool IsMacOS => OperatingSystem.IsMacOS();

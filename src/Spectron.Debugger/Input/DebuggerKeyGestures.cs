@@ -2,10 +2,6 @@ using Avalonia.Input;
 
 namespace OldBit.Spectron.Debugger.Input;
 
-/// <summary>
-/// Single source of truth for debugger keyboard shortcuts. Referenced from XAML
-/// via <c>{x:Static input:DebuggerKeyGestures.Resume}</c>.
-/// </summary>
 public static class DebuggerKeyGestures
 {
     // Cmd on macOS, Ctrl elsewhere
