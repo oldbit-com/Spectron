@@ -12,6 +12,7 @@
         Focusable="True"
         WindowStartupLocation="CenterOwner"
         WindowDecorations="BorderOnly"
+        CanResize="False"
         Title="ZX Spectrum Keyboard"
         Name="Window">
 

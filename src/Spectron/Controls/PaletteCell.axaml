@@ -12,6 +12,7 @@
     <UserControl.Resources>
         <converters:HexToBrushConverter x:Key="HexToBrushConverter"/>
         <converters:HexColorTextConverter x:Key="HexColorTextConverter"/>
+        <converters:ContrastForegroundConverter x:Key="ContrastForegroundConverter"/>
     </UserControl.Resources>
 
     <Border
@@ -28,9 +29,11 @@
                 MaxLength="7"
                 BorderThickness="0"
                 Background="Transparent"
+                Foreground="{Binding $parent[Border].Background,Converter={StaticResource ContrastForegroundConverter}}"
                 VerticalAlignment="Center"
+                VerticalContentAlignment="Center"
                 TextAlignment="Center"
-                Padding="2 8 2 8"
+                Padding="2 0 2 0"
                 Margin="0"
                 ClipToBounds="True">
 
