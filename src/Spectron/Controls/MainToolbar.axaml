@@ -8,6 +8,7 @@
              xmlns:icons="clr-namespace:Material.Icons;assembly=Material.Icons"
              xmlns:converters="clr-namespace:OldBit.Spectron.Converters"
              xmlns:models="clr-namespace:OldBit.Spectron.Models"
+             xmlns:input="clr-namespace:OldBit.Spectron.Input"
              mc:Ignorable="d" d:DesignWidth="30" d:DesignHeight="400"
              x:Class="OldBit.Spectron.Controls.MainToolbar">
 
@@ -42,25 +43,25 @@
 
     <StackPanel>
         <Button
-            ToolTip.Tip="Load File"
+            ToolTip.Tip="{Binding Source={x:Static input:KeyGestures.LoadFile}, StringFormat='Load File [{0:p}]'}"
             Command="{Binding LoadFileCommand}">
             <material:MaterialIcon Kind="Import"/>
         </Button>
 
         <Button
-            ToolTip.Tip="Save Snapshot"
+            ToolTip.Tip="{Binding Source={x:Static input:KeyGestures.SaveFile}, StringFormat='Save Snapshot [{0:p}]'}"
             Command="{Binding SaveFileCommand}">
             <material:MaterialIcon Kind="Floppy"/>
         </Button>
 
         <Button
-            ToolTip.Tip="Quick Save"
+            ToolTip.Tip="{Binding Source={x:Static input:KeyGestures.QuickSave}, StringFormat='Quick Save [{0:p}]'}"
             Command="{Binding QuickSaveCommand}">
             <material:MaterialIcon Kind="TransferLeft"/>
         </Button>
 
         <Button
-            ToolTip.Tip="Quick Load"
+            ToolTip.Tip="{Binding Source={x:Static input:KeyGestures.QuickLoad}, StringFormat='Quick Load [{0:p}]'}"
             Command="{Binding QuickLoadCommand}">
             <material:MaterialIcon Kind="TransferRight"/>
         </Button>
@@ -92,7 +93,7 @@
         </Button>
 
         <ToggleButton
-            ToolTip.Tip="Pause"
+            ToolTip.Tip="{Binding Source={x:Static input:KeyGestures.Pause}, StringFormat='Pause [{0:p}]'}"
             Name="PauseButton"
             IsChecked="{Binding IsPaused, Mode=OneWay}"
             Command="{Binding TogglePauseCommand}">
@@ -100,10 +101,10 @@
 
             <Interaction.Behaviors>
                 <DataTriggerBehavior Binding="{Binding $parent[ToggleButton].IsChecked}" Value="{x:True}">
-                    <ChangePropertyAction TargetObject="PauseButton" PropertyName="ToolTip.Tip" Value="Resume"/>
+                    <ChangePropertyAction TargetObject="PauseButton" PropertyName="ToolTip.Tip" Value="{Binding Source={x:Static input:KeyGestures.Pause}, StringFormat='Resume [{0:p}]'}"/>
                 </DataTriggerBehavior>
                 <DataTriggerBehavior Binding="{Binding $parent[ToggleButton].IsChecked}" Value="{x:False}">
-                    <ChangePropertyAction TargetObject="PauseButton" PropertyName="ToolTip.Tip" Value="Pause"/>
+                    <ChangePropertyAction TargetObject="PauseButton" PropertyName="ToolTip.Tip" Value="{Binding Source={x:Static input:KeyGestures.Pause}, StringFormat='Pause [{0:p}]'}"/>
                 </DataTriggerBehavior>
             </Interaction.Behaviors>
         </ToggleButton>
@@ -129,7 +130,7 @@
         </ToggleButton>
 
         <Button
-            ToolTip.Tip="Time Machine"
+            ToolTip.Tip="{Binding Source={x:Static input:KeyGestures.TimeMachine}, StringFormat='Time Machine [{0:p}]'}"
             Name="TimeMachine"
             Command="{Binding ShowTimeMachineViewCommand}"
             IsVisible="{Binding IsTimeMachineEnabled}">
@@ -137,20 +138,20 @@
         </Button>
 
         <Button
-            ToolTip.Tip="Debugger"
+            ToolTip.Tip="{Binding Source={x:Static input:KeyGestures.Debugger}, StringFormat='Debugger [{0:p}]'}"
             Command="{Binding ShowDebuggerViewCommand}">
             <material:MaterialIcon Kind="Bug"/>
         </Button>
 
         <ToggleButton
-            ToolTip.Tip="Toggle Full Screen"
+            ToolTip.Tip="{Binding Source={x:Static input:KeyGestures.FullScreen}, StringFormat='Toggle Full Screen [{0:p}]'}"
             IsChecked="{Binding $parent[Window].WindowState, Converter={StaticResource ValueEqualityConverter}, ConverterParameter={x:Static WindowState.FullScreen}}"
             Command="{Binding ToggleFullScreenCommand}">
             <material:MaterialIcon Kind="Fullscreen"/>
         </ToggleButton>
 
         <Button
-            ToolTip.Tip="Preferences"
+            ToolTip.Tip="{Binding Source={x:Static input:KeyGestures.Settings}, StringFormat='Preferences [{0:p}]'}"
             Command="{Binding ShowPreferencesViewCommand}">
             <material:MaterialIcon Kind="Settings"/>
         </Button>
