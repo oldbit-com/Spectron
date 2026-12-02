@@ -117,9 +117,13 @@ internal sealed class AyAudio
                 _ay.ChannelB.Samples.Add((int)((_ay.ChannelB.Volume + lastB) / _sampleRate));
                 _ay.ChannelC.Samples.Add((int)((_ay.ChannelC.Volume + lastC) / _sampleRate));
 
-                _ay.ChannelA.Volume = lastA > 0 ? _ay.ChannelA.Amplitude - lastA : 0;
-                _ay.ChannelB.Volume = lastB > 0 ? _ay.ChannelB.Amplitude - lastB : 0;
-                _ay.ChannelC.Volume = lastC > 0 ? _ay.ChannelC.Amplitude - lastC : 0;
+                // The part of this step after the sample boundary belongs to the next sample. When the boundary
+                // falls so close to the step's start that lastX rounds to 0, that is still (almost) the whole
+                // step, not nothing: dropping it made the next sample a fifth short, a click every 10 422 samples
+                // (every 236 ms) whenever a channel held a level, which is what sample playback does.
+                _ay.ChannelA.Volume = (_ay.ChannelA.Tone || _ay.ChannelA.ToneDisabled) && (_ay.Noise.Tone || _ay.ChannelA.NoiseDisabled) ? _ay.ChannelA.Amplitude - lastA : 0;
+                _ay.ChannelB.Volume = (_ay.ChannelB.Tone || _ay.ChannelB.ToneDisabled) && (_ay.Noise.Tone || _ay.ChannelB.NoiseDisabled) ? _ay.ChannelB.Amplitude - lastB : 0;
+                _ay.ChannelC.Volume = (_ay.ChannelC.Tone || _ay.ChannelC.ToneDisabled) && (_ay.Noise.Tone || _ay.ChannelC.NoiseDisabled) ? _ay.ChannelC.Amplitude - lastC : 0;
             }
         }
     }
