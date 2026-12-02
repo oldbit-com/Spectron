@@ -3,6 +3,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:viewModels="clr-namespace:OldBit.Spectron.Debugger.ViewModels"
+        xmlns:input="clr-namespace:OldBit.Spectron.Debugger.Input"
         xmlns:hex="clr-namespace:OldBit.Spectron.Debugger.Controls.Hex"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="OldBit.Spectron.Debugger.Views.MemoryView"
@@ -43,14 +44,14 @@
             Data="{Binding Memory}">
 
             <hex:HexViewer.KeyBindings>
-                <KeyBinding Gesture="{OnPlatform Ctrl+C, macOS=Cmd+C}" Command="{Binding CopyHexCommand}"/>
-                <KeyBinding Gesture="{OnPlatform Ctrl+Shift+C, macOS=Cmd+Shift+C}" Command="{Binding CopyAsciiCommand}"/>
+                <KeyBinding Gesture="{x:Static input:DebuggerKeyGestures.CopyHex}" Command="{Binding CopyHexCommand}"/>
+                <KeyBinding Gesture="{x:Static input:DebuggerKeyGestures.CopyAscii}" Command="{Binding CopyAsciiCommand}"/>
             </hex:HexViewer.KeyBindings>
 
             <hex:HexViewer.ContextMenu>
                 <ContextMenu>
-                    <MenuItem Header="Copy HEX" Padding="7" InputGesture="{OnPlatform Ctrl+C, macOS=Cmd+C}" Command="{Binding CopyHexCommand}"/>
-                    <MenuItem Header="Copy ASCII" Padding="7" InputGesture="{OnPlatform Ctrl+Shift+C, macOS=Cmd+Shift+C}" Command="{Binding CopyAsciiCommand}"/>
+                    <MenuItem Header="Copy HEX" Padding="7" InputGesture="{x:Static input:DebuggerKeyGestures.CopyHex}" Command="{Binding CopyHexCommand}"/>
+                    <MenuItem Header="Copy ASCII" Padding="7" InputGesture="{x:Static input:DebuggerKeyGestures.CopyAscii}" Command="{Binding CopyAsciiCommand}"/>
                 </ContextMenu>
             </hex:HexViewer.ContextMenu>
 

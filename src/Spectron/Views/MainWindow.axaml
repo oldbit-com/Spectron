@@ -6,6 +6,7 @@
         xmlns:converters="clr-namespace:OldBit.Spectron.Converters"
         xmlns:controls="clr-namespace:OldBit.Spectron.Controls"
         xmlns:screen="clr-namespace:OldBit.Spectron.Screen"
+        xmlns:input="clr-namespace:OldBit.Spectron.Input"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="OldBit.Spectron.Views.MainWindow"
         x:DataType="viewModels:MainViewModel"
@@ -40,23 +41,25 @@
     </Window.Resources>
 
     <Window.KeyBindings>
-        <KeyBinding Gesture="{OnPlatform Ctrl+O, macOS=Cmd+O}" Command="{Binding LoadFileCommand}"/>
-        <KeyBinding Gesture="{OnPlatform Ctrl+S, macOS=Cmd+S}" Command="{Binding SaveFileCommand}"/>
-        <KeyBinding Gesture="F2" Command="{Binding TogglePauseCommand}"/>
-        <KeyBinding Gesture="F3" Command="{Binding ShowTimeMachineViewCommand}"/>
-        <KeyBinding Gesture="F5" Command="{Binding QuickSaveCommand}"/>
-        <KeyBinding Gesture="F6" Command="{Binding QuickLoadCommand}"/>
-        <KeyBinding Gesture="F11" Command="{Binding ShowDebuggerViewCommand}"/>
-        <KeyBinding Gesture="Shift+Alt+Enter" Command="{Binding ToggleFullScreenCommand}"/>
-        <KeyBinding Gesture="Ctrl+F3" Command="{Binding ResetCommand}"/>
-        <KeyBinding Gesture="Ctrl+Shift+F3" Command="{Binding HardResetCommand}"/>
-        <KeyBinding Gesture="Ctrl+F12" Command="{Binding TriggerNmiCommand}"/>
-        <KeyBinding Gesture="{OnPlatform Ctrl+F4, macOS=Cmd+Q}" Command="{Binding ExitApplicationCommand}"/>
-        <KeyBinding Gesture="{OnPlatform Ctrl+T, macOS=Cmd+T}" Command="{Binding TapeMenuViewModel.InsertCommand}"/>
-        <KeyBinding Gesture="{OnPlatform Ctrl+D, macOS=Cmd+D}" Command="{Binding DiskDriveMenuViewModel.InsertDriveA}"/>
-        <KeyBinding Gesture="{OnPlatform Ctrl+P, macOS=Cmd+OemComma}" Command="{Binding ShowPreferencesViewCommand}"/>
-        <KeyBinding Gesture="{OnPlatform Ctrl+Shift+S, macOS=Cmd+Shift+S}" Command="{Binding ShowScreenshotViewerCommand}"/>
-        <KeyBinding Gesture="{OnPlatform Ctrl+C, macOS=Cmd+C}" Command="{Binding TakeScreenshotCommand}"/>
+        <KeyBinding Gesture="{x:Static input:KeyGestures.LoadFile}" Command="{Binding LoadFileCommand}"/>
+        <KeyBinding Gesture="{x:Static input:KeyGestures.BrowseGames}" Command="{Binding BrowseGamesCommand}"/>
+        <KeyBinding Gesture="{x:Static input:KeyGestures.SaveFile}" Command="{Binding SaveFileCommand}"/>
+        <KeyBinding Gesture="{x:Static input:KeyGestures.Pause}" Command="{Binding TogglePauseCommand}"/>
+        <KeyBinding Gesture="{x:Static input:KeyGestures.TimeMachine}" Command="{Binding ShowTimeMachineViewCommand}"/>
+        <KeyBinding Gesture="{x:Static input:KeyGestures.QuickSave}" Command="{Binding QuickSaveCommand}"/>
+        <KeyBinding Gesture="{x:Static input:KeyGestures.QuickLoad}" Command="{Binding QuickLoadCommand}"/>
+        <KeyBinding Gesture="{x:Static input:KeyGestures.Debugger}" Command="{Binding ShowDebuggerViewCommand}"/>
+        <KeyBinding Gesture="{x:Static input:KeyGestures.KeyboardHelp}" Command="{Binding ShowKeyboardHelpViewCommand}"/>
+        <KeyBinding Gesture="{x:Static input:KeyGestures.FullScreen}" Command="{Binding ToggleFullScreenCommand}"/>
+        <KeyBinding Gesture="{x:Static input:KeyGestures.Reset}" Command="{Binding ResetCommand}"/>
+        <KeyBinding Gesture="{x:Static input:KeyGestures.HardReset}" Command="{Binding HardResetCommand}"/>
+        <KeyBinding Gesture="{x:Static input:KeyGestures.Nmi}" Command="{Binding TriggerNmiCommand}"/>
+        <KeyBinding Gesture="{x:Static input:KeyGestures.Exit}" Command="{Binding ExitApplicationCommand}"/>
+        <KeyBinding Gesture="{x:Static input:KeyGestures.InsertTape}" Command="{Binding TapeMenuViewModel.InsertCommand}"/>
+        <KeyBinding Gesture="{x:Static input:KeyGestures.InsertDiskA}" Command="{Binding DiskDriveMenuViewModel.InsertDriveA}"/>
+        <KeyBinding Gesture="{x:Static input:KeyGestures.Settings}" Command="{Binding ShowPreferencesViewCommand}"/>
+        <KeyBinding Gesture="{x:Static input:KeyGestures.ViewScreenshots}" Command="{Binding ShowScreenshotViewerCommand}"/>
+        <KeyBinding Gesture="{x:Static input:KeyGestures.TakeScreenshot}" Command="{Binding TakeScreenshotCommand}"/>
     </Window.KeyBindings>
 
     <DockPanel>

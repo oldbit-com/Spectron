@@ -4,6 +4,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:controls="clr-namespace:OldBit.Spectron.Debugger.Controls"
         xmlns:viewModels="clr-namespace:OldBit.Spectron.Debugger.ViewModels"
+        xmlns:input="clr-namespace:OldBit.Spectron.Debugger.Input"
         xmlns:material="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
         mc:Ignorable="d" d:DesignWidth="1040" d:DesignHeight="450"
         Height="700" Width="1040"
@@ -34,11 +35,11 @@
     </Window.Styles>
 
     <Window.KeyBindings>
-        <KeyBinding Gesture="F2" Command="{Binding TogglePauseCommand}"/>
-        <KeyBinding Gesture="F5" Command="{Binding DebuggerResumeCommand}"/>
-        <KeyBinding Gesture="F10" Command="{Binding DebuggerStepOverCommand}"/>
-        <KeyBinding Gesture="F11" Command="{Binding DebuggerStepIntoCommand}"/>
-        <KeyBinding Gesture="Shift+F11" Command="{Binding DebuggerStepOutCommand}"/>
+        <KeyBinding Gesture="{x:Static input:DebuggerKeyGestures.Pause}" Command="{Binding TogglePauseCommand}"/>
+        <KeyBinding Gesture="{x:Static input:DebuggerKeyGestures.Resume}" Command="{Binding DebuggerResumeCommand}"/>
+        <KeyBinding Gesture="{x:Static input:DebuggerKeyGestures.StepOver}" Command="{Binding DebuggerStepOverCommand}"/>
+        <KeyBinding Gesture="{x:Static input:DebuggerKeyGestures.StepInto}" Command="{Binding DebuggerStepIntoCommand}"/>
+        <KeyBinding Gesture="{x:Static input:DebuggerKeyGestures.StepOut}" Command="{Binding DebuggerStepOutCommand}"/>
     </Window.KeyBindings>
 
     <Grid RowDefinitions="35,*,4,200" ColumnDefinitions="240,140,300,*" Margin="5">
@@ -53,19 +54,19 @@
             </StackPanel>
 
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                <Button Classes="Toolbar" Command="{Binding TogglePauseCommand}" IsVisible="{Binding !IsPaused}" ToolTip.Tip="Pause [F2]">
+                <Button Classes="Toolbar" Command="{Binding TogglePauseCommand}" IsVisible="{Binding !IsPaused}" ToolTip.Tip="{Binding Source={x:Static input:DebuggerKeyGestures.Pause}, StringFormat='Pause [{0}]'}">
                     <material:MaterialIcon Kind="Pause" Classes.IsDisabled="{Binding !$parent.IsEnabled}"/>
                 </Button>
-                <Button Classes="Toolbar" Command="{Binding DebuggerResumeCommand}" IsVisible="{Binding IsPaused}" ToolTip.Tip="Resume [F5]">
+                <Button Classes="Toolbar" Command="{Binding DebuggerResumeCommand}" IsVisible="{Binding IsPaused}" ToolTip.Tip="{Binding Source={x:Static input:DebuggerKeyGestures.Resume}, StringFormat='Resume [{0}]'}">
                     <material:MaterialIcon Kind="Play" Classes.IsDisabled="{Binding !$parent.IsEnabled}"/>
                 </Button>
-                <Button Classes="Toolbar" Command="{Binding DebuggerStepOverCommand}" ToolTip.Tip="Step Over [F10]" IsEnabled="{Binding IsPaused}">
+                <Button Classes="Toolbar" Command="{Binding DebuggerStepOverCommand}" ToolTip.Tip="{Binding Source={x:Static input:DebuggerKeyGestures.StepOver}, StringFormat='Step Over [{0}]'}" IsEnabled="{Binding IsPaused}">
                     <material:MaterialIcon Kind="DebugStepOver" Classes.IsDisabled="{Binding !$parent.IsEnabled}"/>
                 </Button>
-                <Button Classes="Toolbar" Command="{Binding DebuggerStepIntoCommand}" ToolTip.Tip="Step Into [F11]" IsEnabled="{Binding IsPaused}">
+                <Button Classes="Toolbar" Command="{Binding DebuggerStepIntoCommand}" ToolTip.Tip="{Binding Source={x:Static input:DebuggerKeyGestures.StepInto}, StringFormat='Step Into [{0}]'}" IsEnabled="{Binding IsPaused}">
                     <material:MaterialIcon Kind="DebugStepInto" Classes.IsDisabled="{Binding !$parent.IsEnabled}"/>
                 </Button>
-                <Button Classes="Toolbar" Command="{Binding DebuggerStepOutCommand}" ToolTip.Tip="Step Out [Shift+F11]" IsEnabled="{Binding IsPaused}">
+                <Button Classes="Toolbar" Command="{Binding DebuggerStepOutCommand}" ToolTip.Tip="{Binding Source={x:Static input:DebuggerKeyGestures.StepOut}, StringFormat='Step Out [{0}]'}" IsEnabled="{Binding IsPaused}">
                     <material:MaterialIcon Kind="DebugStepOut" Classes.IsDisabled="{Binding !$parent.IsEnabled}"/>
                 </Button>
             </StackPanel>

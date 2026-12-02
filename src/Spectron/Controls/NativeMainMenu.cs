@@ -10,6 +10,7 @@ using OldBit.Spectron.Emulation.Devices.Joystick;
 using OldBit.Spectron.Emulation.Devices.Mouse;
 using OldBit.Spectron.Emulation.Rom;
 using OldBit.Spectron.Emulation.Tape;
+using OldBit.Spectron.Input;
 using OldBit.Spectron.Screen;
 using OldBit.Spectron.ViewModels;
 
@@ -237,9 +238,7 @@ public sealed class NativeMainMenu
             new NativeMenuItem("Load...")
             {
                 Command = _viewModel.LoadFileCommand,
-                Gesture = OperatingSystem.IsMacOS()
-                    ? new KeyGesture(Key.O, KeyModifiers.Meta)
-                    : new KeyGesture(Key.O, KeyModifiers.Control)
+                Gesture = KeyGestures.LoadFile
             },
 
             CreateRecentMenuItem(),
@@ -249,17 +248,13 @@ public sealed class NativeMainMenu
             new NativeMenuItem("Browse Games...")
             {
                 Command = _viewModel.BrowseGamesCommand,
-                Gesture = OperatingSystem.IsMacOS()
-                    ? new KeyGesture(Key.O, KeyModifiers.Meta | KeyModifiers.Shift)
-                    : new KeyGesture(Key.O, KeyModifiers.Control | KeyModifiers.Shift)
+                Gesture = KeyGestures.BrowseGames
             },
 
             new NativeMenuItem("Save Snapshot...")
             {
                 Command = _viewModel.SaveFileCommand,
-                Gesture = OperatingSystem.IsMacOS()
-                    ? new KeyGesture(Key.S, KeyModifiers.Meta)
-                    : new KeyGesture(Key.S, KeyModifiers.Control)
+                Gesture = KeyGestures.SaveFile
             },
 
             new NativeMenuItemSeparator(),
@@ -267,13 +262,13 @@ public sealed class NativeMainMenu
             new NativeMenuItem("Quick Save")
             {
                 Command = _viewModel.QuickSaveCommand,
-                Gesture = new KeyGesture(Key.F5)
+                Gesture = KeyGestures.QuickSave
             },
 
             new NativeMenuItem("Quick Load")
             {
                 Command = _viewModel.QuickLoadCommand,
-                Gesture = new KeyGesture(Key.F6)
+                Gesture = KeyGestures.QuickLoad
             }
         };
 
@@ -372,7 +367,7 @@ public sealed class NativeMainMenu
         {
             ToggleType = MenuItemToggleType.CheckBox,
             Command = _viewModel.TogglePauseCommand,
-            Gesture = new KeyGesture(Key.F2),
+            Gesture = KeyGestures.Pause,
             IsChecked = _viewModel.IsPaused,
         };
 
@@ -422,7 +417,7 @@ public sealed class NativeMainMenu
             new NativeMenuItem("Time Machine")
             {
                 Command = _viewModel.ShowTimeMachineViewCommand,
-                Gesture = new KeyGesture(Key.F3)
+                Gesture = KeyGestures.TimeMachine
             },
 
             new NativeMenuItemSeparator(),
@@ -434,19 +429,19 @@ public sealed class NativeMainMenu
             new NativeMenuItem("NMI")
             {
                 Command = _viewModel.TriggerNmiCommand,
-                Gesture = new KeyGesture(Key.F12, KeyModifiers.Control)
+                Gesture = KeyGestures.Nmi
             },
 
             new NativeMenuItem("Reset")
             {
                 Command = _viewModel.ResetCommand,
-                Gesture = new KeyGesture(Key.F3, KeyModifiers.Control)
+                Gesture = KeyGestures.Reset
             },
 
             new NativeMenuItem("Hard Reset")
             {
                 Command = _viewModel.HardResetCommand,
-                Gesture = new KeyGesture(Key.F3, KeyModifiers.Control | KeyModifiers.Shift)
+                Gesture = KeyGestures.HardReset
             },
         };
 
@@ -493,17 +488,13 @@ public sealed class NativeMainMenu
             new NativeMenuItem("Take Screenshot")
             {
                 Command = _viewModel.TakeScreenshotCommand,
-                Gesture = OperatingSystem.IsMacOS()
-                    ? new KeyGesture(Key.C, KeyModifiers.Meta)
-                    : new KeyGesture(Key.C, KeyModifiers.Control)
+                Gesture = KeyGestures.TakeScreenshot
             },
 
             new NativeMenuItem("View Screenshots")
             {
                 Command = _viewModel.ShowScreenshotViewerCommand,
-                Gesture = OperatingSystem.IsMacOS()
-                    ? new KeyGesture(Key.C, KeyModifiers.Meta | KeyModifiers.Shift)
-                    : new KeyGesture(Key.C, KeyModifiers.Control | KeyModifiers.Shift)
+                Gesture = KeyGestures.ViewScreenshots
             }
         };
 
@@ -519,7 +510,7 @@ public sealed class NativeMainMenu
         _fullScreenMenuItem = new NativeMenuItem("Full Screen")
         {
             Command = _viewModel.ToggleFullScreenCommand,
-            Gesture = new KeyGesture(Key.Enter, KeyModifiers.Alt | KeyModifiers.Shift)
+            Gesture = KeyGestures.FullScreen
         };
 
         var viewSubMenu = new NativeMenu
@@ -583,9 +574,7 @@ public sealed class NativeMainMenu
             new NativeMenuItem("Insert...")
             {
                 Command = _viewModel.TapeMenuViewModel.InsertCommand,
-                Gesture = OperatingSystem.IsMacOS()
-                    ? new KeyGesture(Key.T, KeyModifiers.Meta)
-                    : new KeyGesture(Key.T, KeyModifiers.Control)
+                Gesture = KeyGestures.InsertTape
             },
 
             new NativeMenuItem("Save...")
@@ -732,6 +721,7 @@ public sealed class NativeMainMenu
                         Command = _viewModel.DiskDriveMenuViewModel.InsertCommand,
                         CommandParameter = driveId,
                         IsEnabled = true,
+                        Gesture = driveId == DriveId.DriveA ? KeyGestures.InsertDiskA : null,
                     },
 
                     new NativeMenuItem("Save...")
@@ -784,7 +774,7 @@ public sealed class NativeMainMenu
             new NativeMenuItem("Debugger")
             {
                 Command = _viewModel.ShowDebuggerViewCommand,
-                Gesture = new KeyGesture(Key.F11)
+                Gesture = KeyGestures.Debugger
             },
 
             _debuggerBreakpointMenuItem,
@@ -811,7 +801,7 @@ public sealed class NativeMainMenu
             new NativeMenuItem("Keyboard")
             {
                 Command = _viewModel.ShowKeyboardHelpViewCommand,
-                Gesture = new KeyGesture(Key.F1),
+                Gesture = KeyGestures.KeyboardHelp,
             },
 
             new NativeMenuItemSeparator(),

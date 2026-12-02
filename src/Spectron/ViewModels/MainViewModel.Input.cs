@@ -35,10 +35,6 @@ partial class MainViewModel
                 }
                 break;
 
-            case { Key: Key.F1, KeyModifiers: KeyModifiers.None }:
-                ShowKeyboardHelpWindow();
-                return;
-
             case { Key: Key.F10, KeyModifiers: KeyModifiers.None } when WindowState == Avalonia.Controls.WindowState.FullScreen:
                 IsMenuVisible = !IsNativeMenuEnabled;
                 MainMenu?.Focus();

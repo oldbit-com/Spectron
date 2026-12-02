@@ -5,6 +5,7 @@
         xmlns:controls="using:OldBit.Spectron.Controls"
         xmlns:material="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
         xmlns:viewModels="clr-namespace:OldBit.Spectron.ViewModels"
+        xmlns:input="clr-namespace:OldBit.Spectron.Input"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="OldBit.Spectron.Views.FavoritesView"
         x:DataType="viewModels:FavoritesViewModel"
@@ -38,12 +39,12 @@
             DragDrop.AllowDrop="True">
 
             <TreeView.KeyBindings>
-                <KeyBinding Gesture="{OnPlatform Delete, macOS=Meta+Back}" Command="{Binding RemoveItemCommand}"/>
-                <KeyBinding Gesture="{OnPlatform Ctrl+X, macOS=Cmd+X}" Command="{Binding CutSelectedItemCommand}"/>
-                <KeyBinding Gesture="{OnPlatform Ctrl+C, macOS=Cmd+C}" Command="{Binding CopySelectedItemCommand}"/>
-                <KeyBinding Gesture="{OnPlatform Ctrl+V, macOS=Cmd+V}" Command="{Binding PasteItemCommand}"/>
-                <KeyBinding Gesture="{OnPlatform Ctrl+Up, macOS=Cmd+Up}" Command="{Binding MoveItemUpCommand}"/>
-                <KeyBinding Gesture="{OnPlatform Ctrl+Down, macOS=Cmd+Down}" Command="{Binding MoveItemDownCommand}"/>
+                <KeyBinding Gesture="{x:Static input:KeyGestures.Delete}" Command="{Binding RemoveItemCommand}"/>
+                <KeyBinding Gesture="{x:Static input:KeyGestures.Cut}" Command="{Binding CutSelectedItemCommand}"/>
+                <KeyBinding Gesture="{x:Static input:KeyGestures.Copy}" Command="{Binding CopySelectedItemCommand}"/>
+                <KeyBinding Gesture="{x:Static input:KeyGestures.Paste}" Command="{Binding PasteItemCommand}"/>
+                <KeyBinding Gesture="{x:Static input:KeyGestures.MoveUp}" Command="{Binding MoveItemUpCommand}"/>
+                <KeyBinding Gesture="{x:Static input:KeyGestures.MoveDown}" Command="{Binding MoveItemDownCommand}"/>
             </TreeView.KeyBindings>
 
             <TreeView.Styles>
@@ -100,19 +101,19 @@
                     <MenuItem Header="Insert Folder" Padding="7"
                               Command="{Binding InsertFolderCommand}"/>
                     <MenuItem Header="Remove" Padding="7"
-                              InputGesture="{OnPlatform Delete, macOS=Meta+Back}"
+                              InputGesture="{x:Static input:KeyGestures.Delete}"
                               Command="{Binding RemoveItemCommand}"/>
                     <MenuItem Header="-"/>
-                    <MenuItem Header="Move Up" Padding="7" InputGesture="{OnPlatform Ctrl+Up, macOS=Cmd+Up}"
+                    <MenuItem Header="Move Up" Padding="7" InputGesture="{x:Static input:KeyGestures.MoveUp}"
                               Command="{Binding MoveItemUpCommand}"/>
-                    <MenuItem Header="Move Down" Padding="7" InputGesture="{OnPlatform Ctrl+Down, macOS=Cmd+Down}"
+                    <MenuItem Header="Move Down" Padding="7" InputGesture="{x:Static input:KeyGestures.MoveDown}"
                               Command="{Binding MoveItemDownCommand}"/>
                     <MenuItem Header="-"/>
-                    <MenuItem Header="Cut" Padding="7" InputGesture="{OnPlatform Ctrl+X, macOS=Cmd+X}"
+                    <MenuItem Header="Cut" Padding="7" InputGesture="{x:Static input:KeyGestures.Cut}"
                               Command="{Binding CutSelectedItemCommand}"/>
-                    <MenuItem Header="Copy" Padding="7" InputGesture="{OnPlatform Ctrl+C, macOS=Cmd+C}"
+                    <MenuItem Header="Copy" Padding="7" InputGesture="{x:Static input:KeyGestures.Copy}"
                               Command="{Binding CopySelectedItemCommand}"/>
-                    <MenuItem Header="Paste" Padding="7" InputGesture="{OnPlatform Ctrl+V, macOS=Cmd+V}"
+                    <MenuItem Header="Paste" Padding="7" InputGesture="{x:Static input:KeyGestures.Paste}"
                               Command="{Binding PasteItemCommand}"/>
                 </ContextMenu>
             </TreeView.ContextMenu>
