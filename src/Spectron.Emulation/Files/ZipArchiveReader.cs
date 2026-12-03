@@ -5,9 +5,13 @@ namespace OldBit.Spectron.Emulation.Files;
 
 public record ArchiveEntry(string Name, FileType FileType);
 
-public sealed class ZipArchiveReader(string filePath) : IDisposable
+public sealed class ZipArchiveReader : IDisposable
 {
-    private readonly ZipArchive _zip = ZipFile.OpenRead(filePath);
+    private readonly ZipArchive _zip;
+
+    public ZipArchiveReader(string filePath) => _zip = ZipFile.OpenRead(filePath);
+
+    public ZipArchiveReader(Stream stream) => _zip = new ZipArchive(stream, ZipArchiveMode.Read);
 
     public List<ArchiveEntry> GetSupportedFiles()
     {
