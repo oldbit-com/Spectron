@@ -10,7 +10,7 @@ public sealed class FileReaderTests : IDisposable
     [Fact]
     public async Task ReadAsync_ShouldReturnFileContent()
     {
-        var filePath = Path.Combine(_directory, "test.tap");
+        var filePath = Path.Join(_directory, "test.tap");
         await File.WriteAllBytesAsync(filePath, [1, 2, 3], TestContext.Current.CancellationToken);
 
         await using var stream = await FileReader.ReadAsync(filePath);
@@ -21,7 +21,7 @@ public sealed class FileReaderTests : IDisposable
     [Fact]
     public async Task ReadAsync_WhenFileMissing_ShouldThrowFileNotFound()
     {
-        var filePath = Path.Combine(_directory, "missing.tap");
+        var filePath = Path.Join(_directory, "missing.tap");
 
         await Should.ThrowAsync<FileNotFoundException>(() => FileReader.ReadAsync(filePath));
     }
@@ -47,17 +47,17 @@ public sealed class FileReaderTests : IDisposable
     [Fact]
     public async Task ExistsAsync_ShouldReturnWhetherFileExists()
     {
-        var filePath = Path.Combine(_directory, "test.pok");
+        var filePath = Path.Join(_directory, "test.pok");
         await File.WriteAllTextAsync(filePath, "Y", TestContext.Current.CancellationToken);
 
         (await FileReader.ExistsAsync(filePath)).ShouldBeTrue();
-        (await FileReader.ExistsAsync(Path.Combine(_directory, "missing.pok"))).ShouldBeFalse();
+        (await FileReader.ExistsAsync(Path.Join(_directory, "missing.pok"))).ShouldBeFalse();
     }
 
     [Fact]
     public async Task ZipArchiveReader_ShouldReadArchiveFromStream()
     {
-        var filePath = Path.Combine(_directory, "test.zip");
+        var filePath = Path.Join(_directory, "test.zip");
 
         await using (var zip = await ZipFile.OpenAsync(filePath, ZipArchiveMode.Create, TestContext.Current.CancellationToken))
         {
