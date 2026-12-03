@@ -3,33 +3,17 @@ using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
-using MsBox.Avalonia;
-using MsBox.Avalonia.Base;
-using MsBox.Avalonia.Enums;
+using OldBit.Spectron.Views;
 
 namespace OldBit.Spectron.Dialogs;
 
 public class MessageDialogs : IMessageDialogs
 {
-    public async Task Error(string message, string title = "Error")
-    {
-        var messageBox = MessageBoxManager.GetMessageBoxStandard(
-            title,
-            message,
-            windowStartupLocation: WindowStartupLocation.CenterOwner);
+    public Task Error(string message, string title = "Error") =>
+        ShowMessageDialog(new MessageBoxView(title, message, MessageBoxIcon.Error));
 
-        await ShowMessageDialog(messageBox);
-    }
-
-    public async Task Warning(string message, string title = "Warning")
-    {
-        var messageBox = MessageBoxManager.GetMessageBoxStandard(
-            title,
-            message,
-            windowStartupLocation: WindowStartupLocation.CenterOwner);
-
-        await ShowMessageDialog(messageBox);
-    }
+    public Task Warning(string message, string title = "Warning") =>
+        ShowMessageDialog(new MessageBoxView(title, message, MessageBoxIcon.Warning));
 
     private static Window? GetActiveWindow()
     {
@@ -38,17 +22,22 @@ public class MessageDialogs : IMessageDialogs
         return lifetime?.Windows.FirstOrDefault(x => x.IsActive);
     }
 
-    private static async Task ShowMessageDialog(IMsBox<ButtonResult> messageBox)
+    private static async Task ShowMessageDialog(MessageBoxView messageBox)
     {
         var activeWindow = GetActiveWindow();
 
         if (activeWindow != null)
         {
-            await messageBox.ShowWindowDialogAsync(activeWindow);
+            await messageBox.ShowDialog(activeWindow);
         }
         else
         {
-            await messageBox.ShowWindowAsync();
+            var closed = new TaskCompletionSource();
+            messageBox.Closed += (_, _) => closed.TrySetResult();
+            messageBox.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+            messageBox.Show();
+
+            await closed.Task;
         }
     }
 }
