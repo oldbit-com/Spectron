@@ -40,14 +40,15 @@ public class MainWindowTests : IDisposable
     }
 
     [AvaloniaFact]
-    public void ShouldExecuteLoadCommand()
+    public async Task ShouldExecuteLoadCommand()
     {
         var loadMenuItem = _mainWindow.FindMenuItem("Load...");
 
         loadMenuItem.ShouldNotBeNull();
-        loadMenuItem.Command.ShouldBeOfType<AsyncRelayCommand>();
+        var command = loadMenuItem.Command.ShouldBeOfType<AsyncRelayCommand>();
 
-        loadMenuItem.Command.Execute(null);
+        // The file is read on a background thread, so wait for the load to finish.
+        await command.ExecuteAsync(null);
 
         _viewModel.Title.ShouldBe("Spectron - ZX Spectrum Emulator [test.sna]");
         _viewModel.Emulator.ShouldNotBeNull();
