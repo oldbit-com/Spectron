@@ -11,9 +11,6 @@ public sealed class ZipArchiveReader : IDisposable
 
     public ZipArchiveReader(string filePath) => _zip = ZipFile.OpenRead(filePath);
 
-    /// <summary>
-    /// Reads the archive from a stream, which is disposed with the reader.
-    /// </summary>
     public ZipArchiveReader(Stream stream) => _zip = new ZipArchive(stream, ZipArchiveMode.Read);
 
     public List<ArchiveEntry> GetSupportedFiles()

@@ -49,7 +49,6 @@ partial class MainViewModel
         {
             await _messageDialogs.Error(ex.Message);
 
-            // A timeout usually means a network share is offline for now, so keep it in the recent files.
             if (ex is not TimeoutException)
             {
                 RecentFilesViewModel.Remove(filePath);
@@ -75,7 +74,6 @@ partial class MainViewModel
             throw new NotSupportedException($"Unsupported file type: {Path.GetExtension(filePath)}.");
         }
 
-        // Read on a background thread, so an unreachable network path can't freeze the UI.
         var fileStream = await FileReader.ReadAsync(filePath);
 
         using var archive = fileType.IsArchive() ? new ZipArchiveReader(fileStream) : null;
