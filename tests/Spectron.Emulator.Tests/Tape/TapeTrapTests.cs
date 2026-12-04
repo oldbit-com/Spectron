@@ -98,6 +98,21 @@ public class TapeTrapTests
         emulator.TapeManager.Cassette.IsEmpty.ShouldBeFalse();
     }
 
+    [Fact]
+    public void InstantSave_When128KShadowRomUnpaged_ShouldTrapSaveBytes()
+    {
+        var emulator = CreateEmulator(ComputerType.Spectrum128K, RomType.Original);
+
+        // Unpaging a shadow ROM, e.g. Interface 1 on reset, leaves the 48 BASIC ROM active
+        emulator.Memory.ShadowRom(new RomMemory(new byte[0x4000]));
+        emulator.Memory.ShadowRom(null);
+        emulator.Cpu.Registers.PC = RomRoutines.SA_BYTES;
+
+        emulator.Cpu.Run(4);
+
+        emulator.TapeManager.Cassette.IsEmpty.ShouldBeFalse();
+    }
+
     private static Emulation.Emulator CreateEmulator(ComputerType computerType, RomType romType)
     {
         var services = new ServiceCollection();
