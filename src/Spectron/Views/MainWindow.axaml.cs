@@ -66,6 +66,14 @@ public partial class MainWindow : Window
             Show<PrintOutputView>(window, vm);
         });
 
+        WeakReferenceMessenger.Default.Register<MainWindow, ShowGameDefaultsViewMessage>(this, (window, message) =>
+        {
+            var vm = ActivatorUtilities.CreateInstance<GameDefaultsViewModel>(services);
+            vm.FileName = message.FileName;
+
+            Show<GameDefaultsView>(window, vm);
+        });
+
         WeakReferenceMessenger.Default.Register<MainWindow, ShowScreenshotViewMessage>(this, (window, message) =>
             Show<ScreenshotView>(window, message.ViewModel));
 

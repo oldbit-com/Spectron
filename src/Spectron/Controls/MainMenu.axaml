@@ -140,6 +140,8 @@
         </MenuItem>
 
         <MenuItem Header="_Tools" Padding="10 0 10 0" Focusable="False">
+            <MenuItem Header="Game Defaults..." Command="{Binding ShowGameDefaultsViewCommand}"/>
+            <MenuItem Header="-"/>
             <MenuItem Header="Record Audio Only..." Command="{Binding StartAudioRecordingCommand}"/>
             <MenuItem Header="Record Audio and Video..." Command="{Binding StartVideoRecordingCommand}"/>
             <MenuItem Header="Stop Recording" Command="{Binding StopAvRecordingCommand}"/>

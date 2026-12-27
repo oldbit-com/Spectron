@@ -303,6 +303,9 @@ public partial class MainViewModel : ObservableObject, IDisposable
     public bool CanSetClockMultiplier => RzxRecordingStatus == RecordingStatus.None;
 
     // Tools
+    [RelayCommand]
+    private void ShowGameDefaultsView() => OpenGameDefaultsWindow();
+
     [RelayCommand(CanExecute = nameof(CanStartAvRecording))]
     private async Task StartAudioRecording() => await HandleStartAudioRecordingAsync();
 

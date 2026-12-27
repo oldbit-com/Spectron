@@ -56,7 +56,7 @@ partial class MainViewModel : IEmulatorHost
         {
             Pause(showOverlay: false);
 
-            var fileType = await LoadFileCoreAsync(filePath, FileTypeResolver.FromPath(filePath), favorite: null,
+            var fileType = await LoadFileCoreAsync(filePath, FileTypeResolver.FromPath(filePath), programSettings: null,
                 entries => Task.FromResult<ArchiveEntry?>(FindArchiveEntry(entries, archiveEntry)));
 
             return fileType ?? throw new InvalidOperationException("Nothing was loaded.");

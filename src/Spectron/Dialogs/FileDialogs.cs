@@ -66,6 +66,12 @@ public sealed class FileDialogs(IFileDialogProvider fileDialogProvider)
             FilePickerType.Any,
         ]);
 
+    public async Task<IReadOnlyList<IStorageFile>> OpenJsonFileAsync() =>
+        await OpenFileAsync("Select JSON File", [
+            FilePickerType.Json,
+            FilePickerType.Any,
+        ]);
+
     public async Task<IStorageFile?> SaveTapeFileAsync(string? suggestedFileName = null)
     {
         var options = new FilePickerSaveOptions

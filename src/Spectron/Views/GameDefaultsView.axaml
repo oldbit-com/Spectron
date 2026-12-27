@@ -1,0 +1,49 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewModels="clr-namespace:OldBit.Spectron.ViewModels"
+        xmlns:controls="clr-namespace:OldBit.Spectron.Controls"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="OldBit.Spectron.Views.GameDefaultsView"
+        x:DataType="viewModels:GameDefaultsViewModel"
+        WindowStartupLocation="CenterOwner"
+        Title="Program Defaults">
+    <Grid>
+        <StackPanel Grid.Column="0" Margin="0 20 0 0">
+            <StackPanel Orientation="Horizontal">
+                <Button Content="New" Command="{Binding NewCommand}"/>
+                <Button Content="Load" Command="{Binding LoadCommand}"/>
+                <Button Content="Save" Command="{Binding SaveCommand}"/>
+                <Button Content="Save As" Command="{Binding SaveAsCommand}"/>
+            </StackPanel>
+
+            <controls:HeaderSeparator Text="Override Emulator Settings" />
+
+            <Grid ColumnDefinitions="*,*">
+                <Grid Grid.Column="0" ColumnDefinitions="100,*" RowDefinitions="40,40,40,40">
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Machine" VerticalAlignment="Center" Classes="Center"/>
+                    <ComboBox  Grid.Row="0" Grid.Column="1" Width="200" ItemsSource="{Binding ComputerTypes}" SelectedItem="{Binding ComputerType}" DisplayMemberBinding="{Binding Name}" VerticalAlignment="Center"/>
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Joystick" VerticalAlignment="Center" Classes="Center"/>
+                    <ComboBox  Grid.Row="1" Grid.Column="1" Width="200" ItemsSource="{Binding JoystickTypes}" SelectedItem="{Binding JoystickType}" DisplayMemberBinding="{Binding Name}" VerticalAlignment="Center"/>
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Mouse" VerticalAlignment="Center" Classes="Center"/>
+                    <ComboBox  Grid.Row="2" Grid.Column="1" Width="200" ItemsSource="{Binding MouseTypes}" SelectedItem="{Binding MouseType}" DisplayMemberBinding="{Binding Name}" VerticalAlignment="Center"/>
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Tape Speed" VerticalAlignment="Center" Classes="Center"/>
+                    <ComboBox  Grid.Row="3" Grid.Column="1" Width="200" ItemsSource="{Binding TapeLoadSpeeds}" SelectedItem="{Binding TapeLoadSpeed}" DisplayMemberBinding="{Binding Name}" VerticalAlignment="Center"/>
+                </Grid>
+
+                <Grid Grid.Column="1"  RowDefinitions="40,40,40,40,40">
+                    <CheckBox Grid.Row="0" Content="ULA+ enabled" Classes="Center" IsThreeState="True" IsChecked="{Binding IsUlaPlusEnabled}"/>
+                    <CheckBox Grid.Row="1" Content="AY enabled" Classes="Center" IsThreeState="True" IsChecked="{Binding IsAyEnabled}"/>
+                    <CheckBox Grid.Row="2" Content="Interface I enabled" Classes="Center" IsThreeState="True" IsChecked="{Binding IsInterface1Enabled}"/>
+                    <CheckBox Grid.Row="3" Content="Beta 128 enabled" Classes="Center" IsThreeState="True" IsChecked="{Binding IsBeta128Enabled}"/>
+                    <CheckBox Grid.Row="4" Content="DivMMC enabled" Classes="Center" IsThreeState="True" IsChecked="{Binding IsDivMmcEnabled}"/>
+                </Grid>
+            </Grid>
+
+        </StackPanel>
+    </Grid>
+</Window>

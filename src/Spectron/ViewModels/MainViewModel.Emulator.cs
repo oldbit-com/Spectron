@@ -27,33 +27,33 @@ partial class MainViewModel
         Initialize(emulator);
     }
 
-    private void ApplyEmulatorDefaults(Emulator emulator, bool hardReset = false, FavoriteProgram? favorite = null)
+    private void ApplyEmulatorDefaults(Emulator emulator, bool hardReset = false, ProgramSettings? programSettings = null)
     {
-        emulator.IsUlaPlusEnabled = hardReset ? _preferences.IsUlaPlusEnabled : favorite?.IsUlaPlusEnabled ?? IsUlaPlusEnabled;
+        emulator.IsUlaPlusEnabled = hardReset ? _preferences.IsUlaPlusEnabled : programSettings?.IsUlaPlusEnabled ?? IsUlaPlusEnabled;
         emulator.IsFloatingBusEnabled = _preferences.IsFloatingBusEnabled;
-        emulator.JoystickManager.Configure(hardReset ? _preferences.Joystick.JoystickType : favorite?.JoystickType ?? JoystickType);
+        emulator.JoystickManager.Configure(hardReset ? _preferences.Joystick.JoystickType : programSettings?.JoystickType ?? JoystickType);
         emulator.Printer.IsEnabled = _preferences.Printer.IsZxPrinterEnabled;
-        emulator.MouseManager.Configure(hardReset ? _preferences.Mouse.MouseType : favorite?.MouseType ?? MouseType);
-        emulator.TapeManager.TapeLoadSpeed = hardReset ? _preferences.Tape.LoadSpeed : favorite?.TapeLoadSpeed ?? TapeLoadSpeed;
+        emulator.MouseManager.Configure(hardReset ? _preferences.Mouse.MouseType : programSettings?.MouseType ?? MouseType);
+        emulator.TapeManager.TapeLoadSpeed = hardReset ? _preferences.Tape.LoadSpeed : programSettings?.TapeLoadSpeed ?? TapeLoadSpeed;
         emulator.TapeManager.TapeSaveSpeed = _preferences.Tape.SaveSpeed;
 
-        if (favorite?.IsDivMmcEnabled ?? _preferences.DivMmc.IsEnabled)
+        if (programSettings?.IsDivMmcEnabled ?? _preferences.DivMmc.IsEnabled)
         {
             emulator.DivMmc.Enable();
             emulator.ConfigureDivMMc(_preferences.DivMmc);
         }
 
-        if (favorite?.IsBeta128Enabled ?? _preferences.Beta128.IsEnabled)
+        if (programSettings?.IsBeta128Enabled ?? _preferences.Beta128.IsEnabled)
         {
             emulator.Beta128.Enable();
         }
 
-        if (favorite?.IsInterface1Enabled ?? _preferences.Interface1.IsEnabled)
+        if (programSettings?.IsInterface1Enabled ?? _preferences.Interface1.IsEnabled)
         {
             emulator.Interface1.Enable();
         }
 
-        emulator.ConfigureAudio(_preferences.Audio, favorite);
+        emulator.ConfigureAudio(_preferences.Audio, programSettings);
 
        _mouseInputHandler = new MouseInputHandler(emulator.MouseManager);
     }
@@ -79,7 +79,7 @@ partial class MainViewModel
         return false;
     }
 
-    private bool CreateEmulator(Stream stream, FileType fileType, FavoriteProgram? favorite)
+    private bool CreateEmulator(Stream stream, FileType fileType, ProgramSettings? favorite)
     {
         Emulator? emulator = null;
 
@@ -94,7 +94,7 @@ partial class MainViewModel
             emulator.TapeManager.InsertTape(stream, fileType,
                 _preferences.Tape.IsAutoPlayEnabled && (favorite?.TapeLoadSpeed ?? TapeLoadSpeed) != TapeSpeed.Instant);
 
-            ApplyEmulatorDefaults(emulator, favorite: favorite);
+            ApplyEmulatorDefaults(emulator, programSettings: favorite);
         }
         else if (fileType == FileType.Rzx)
         {

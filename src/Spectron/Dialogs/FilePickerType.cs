@@ -119,6 +119,11 @@ public static class FilePickerType
         Patterns = ["*.sqlite", "*.db", "*.sqlite3"]
     };
 
+    public static FilePickerFileType Json { get; } = new("JSON Settings")
+    {
+        Patterns = ["*.json"]
+    };
+
     public static FilePickerFileType Any { get; } = new("All Files")
     {
         Patterns = ["*.*"]

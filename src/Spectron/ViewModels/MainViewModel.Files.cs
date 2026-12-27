@@ -62,7 +62,7 @@ partial class MainViewModel
     private async Task<FileType?> LoadFileCoreAsync(
         string filePath,
         FileType fileType,
-        FavoriteProgram? favorite,
+        ProgramSettings? programSettings,
         Func<List<ArchiveEntry>, Task<ArchiveEntry?>> selectArchiveEntry)
     {
         if (fileType == FileType.Unsupported)
@@ -116,7 +116,7 @@ partial class MainViewModel
                 break;
         }
 
-        if (!CreateEmulator(stream, fileType, favorite))
+        if (!CreateEmulator(stream, fileType, programSettings))
         {
             return null;
         }

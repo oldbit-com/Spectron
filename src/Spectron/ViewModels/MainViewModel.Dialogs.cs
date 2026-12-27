@@ -150,6 +150,9 @@ partial class MainViewModel
         WeakReferenceMessenger.Default.Send(new ShowPaletteViewMessage(PaletteEditorViewModel));
     }
 
+    private void OpenGameDefaultsWindow() =>
+        WeakReferenceMessenger.Default.Send(new ShowGameDefaultsViewMessage(RecentFilesViewModel.CurrentFileName));
+
     private void OpenFavoritesWindow()
     {
         FavoritesViewModel.Favorites = _favorites;

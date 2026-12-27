@@ -456,6 +456,13 @@ public sealed class NativeMainMenu
 
         var toolsSubMenu = new NativeMenu
         {
+            new NativeMenuItem("Game Defaults...")
+            {
+                Command = _viewModel.ShowGameDefaultsViewCommand
+            },
+
+            new NativeMenuItemSeparator(),
+
             new NativeMenuItem("Record Audio Only...")
             {
                 Command = _viewModel.StartAudioRecordingCommand
