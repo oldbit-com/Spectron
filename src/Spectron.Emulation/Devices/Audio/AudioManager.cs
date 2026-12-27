@@ -12,7 +12,17 @@ public sealed class AudioManager
     private const AudioFormat PlayerAudioFormat = AudioFormat.Signed16BitIntegerLittleEndian;
     private const int FramesPerSecond = 50;
     private const int SamplesPerFrame = PlayerSampleRate / FramesPerSecond;
-    private const int NumberOfBuffers = 4;
+    private const int PlayerQueueSize = 4;
+
+    // The player can hold a full queue plus the buffer it is playing, and one more is needed for the current frame
+    private const int NumberOfBuffers = PlayerQueueSize + 2;
+
+    private const int DefaultPlayerBufferSize = 65536;
+
+    // On macOS, the player keeps sending silence when there is nothing to play, e.g. when paused. Each silence is
+    // a quarter of the buffer size, in 32-bit samples. It must not be longer than a frame, otherwise frames
+    // arrive faster than the silence is played and get dropped when the emulator resumes.
+    private const int MacPlayerBufferSizePerChannel = 4 * SamplesPerFrame * sizeof(float);
 
     private readonly AudioBufferPool _audioBufferPool;
     private readonly BeeperAudio _beeperAudio;
@@ -172,7 +182,10 @@ public sealed class AudioManager
             }
         }
 
-        _audioPlayer?.TryEnqueue(audioBuffer.Buffer, audioBuffer.Count);
+        if (_audioPlayer?.TryEnqueue(audioBuffer.Buffer, audioBuffer.Count) == true)
+        {
+            _audioBufferPool.MoveNext();
+        }
 
         return audioBuffer;
     }
@@ -184,14 +197,18 @@ public sealed class AudioManager
             return;
         }
 
+        var channelCount = StereoMode == StereoMode.Mono ? 1 : 2;
+
         _audioPlayer = new AudioPlayer(
             PlayerAudioFormat,
             PlayerSampleRate,
-            channelCount: StereoMode == StereoMode.Mono ? 1 : 2,
+            channelCount,
             new PlayerOptions
             {
-                BufferSizeInBytes = 65536,
-                BufferQueueSize = NumberOfBuffers,
+                BufferSizeInBytes = OperatingSystem.IsMacOS()
+                    ? MacPlayerBufferSizePerChannel * channelCount
+                    : DefaultPlayerBufferSize,
+                BufferQueueSize = PlayerQueueSize,
                 UseSilentAudioPlayer = UseSilentAudioPlayer
             });
 

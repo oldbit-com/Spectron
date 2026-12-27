@@ -13,13 +13,20 @@ internal sealed class AudioBufferPool
         }
     }
 
+    /// <summary>
+    /// Gets the current buffer, cleared. It stays the current one until <see cref="MoveNext"/> is called.
+    /// </summary>
     internal AudioBuffer GetBuffer()
     {
         var buffer = _pool[_position];
         buffer.Clear();
 
-        _position = (_position + 1) % _pool.Count;
-
         return buffer;
     }
+
+    /// <summary>
+    /// Moves to the next buffer. Call it only when the player has accepted the current one. Moving past rejected
+    /// buffers would reach the ones still waiting to be played, and they would be overwritten.
+    /// </summary>
+    internal void MoveNext() => _position = (_position + 1) % _pool.Count;
 }
