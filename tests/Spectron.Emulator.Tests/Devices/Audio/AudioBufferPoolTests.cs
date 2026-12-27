@@ -13,6 +13,7 @@ public class AudioBufferPoolTests
         {
             pool.GetBuffer().Buffer.Length.ShouldBe(10);
             pool.GetBuffer().Count.ShouldBe(0);
+            pool.MoveNext();
         }
     }
 
@@ -21,31 +22,39 @@ public class AudioBufferPoolTests
     {
         var pool = new AudioBufferPool(4, 10);
 
-        var buffer = pool.GetBuffer();
-        buffer.Add(1);
+        for (short i = 1; i <= 4; i++)
+        {
+            pool.GetBuffer().Add(i);
+            pool.MoveNext();
+        }
 
-        buffer = pool.GetBuffer();
-        buffer.Add(2);
+        for (var i = 1; i <= 5; i++)
+        {
+            pool.GetBuffer().Buffer[0].ShouldBe((byte)((i - 1) % 4 + 1));
+            pool.MoveNext();
+        }
+    }
 
-        buffer = pool.GetBuffer();
-        buffer.Add(3);
+    [Fact]
+    public void WhenBufferIsNotAccepted_ShouldReuseItAndKeepOthers()
+    {
+        var pool = new AudioBufferPool(4, 10);
+        var queued = new List<AudioBuffer>();
 
-        buffer = pool.GetBuffer();
-        buffer.Add(4);
+        for (short i = 1; i <= 3; i++)
+        {
+            var buffer = pool.GetBuffer();
+            buffer.Add(i);
+            queued.Add(buffer);
+            pool.MoveNext();
+        }
 
-        buffer = pool.GetBuffer();
-        buffer.Buffer[0].ShouldBe(1);
+        for (short i = 100; i < 110; i++)
+        {
+            pool.GetBuffer().Add(i);
+        }
 
-        buffer = pool.GetBuffer();
-        buffer.Buffer[0].ShouldBe(2);
-
-        buffer = pool.GetBuffer();
-        buffer.Buffer[0].ShouldBe(3);
-
-        buffer = pool.GetBuffer();
-        buffer.Buffer[0].ShouldBe(4);
-
-        buffer = pool.GetBuffer();
-        buffer.Buffer[0].ShouldBe(1);
+        queued.Select(buffer => buffer.Buffer[0]).ShouldBe([1, 2, 3]);
+        queued.ShouldNotContain(pool.GetBuffer());
     }
 }
