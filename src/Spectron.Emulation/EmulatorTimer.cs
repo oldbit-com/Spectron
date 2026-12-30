@@ -9,6 +9,9 @@ namespace OldBit.Spectron.Emulation;
 /// </summary>
 internal sealed class EmulatorTimer : IDisposable
 {
+    // Being late by more than this many intervals is not caught up, e.g. after a long stall
+    private const int MaxLateIntervals = 2;
+
     private readonly Thread _worker;
     private readonly CancellationTokenSource _cancellationTokenSource = new();
     private readonly ManualResetEventSlim _stoppedEvent = new(initialState: false);
@@ -76,6 +79,18 @@ internal sealed class EmulatorTimer : IDisposable
 
     internal void Resume() => IsPaused = false;
 
+    /// <summary>
+    /// Gets the time of the next trigger. It is based on when the current trigger was due, not on when it happened,
+    /// so a late trigger does not delay all the following ones. Otherwise, the audio player would run out of data.
+    /// </summary>
+    internal static TimeSpan GetNextTrigger(TimeSpan currentTrigger, TimeSpan elapsed, TimeSpan interval)
+    {
+        var nextTrigger = currentTrigger + interval;
+        var isTooLate = elapsed - nextTrigger > interval * MaxLateIntervals;
+
+        return isTooLate ? elapsed + interval : nextTrigger;
+    }
+
     private void Worker()
     {
         var stopwatch = Stopwatch.StartNew();
@@ -107,8 +122,7 @@ internal sealed class EmulatorTimer : IDisposable
 
                     if (elapsed >= nextTrigger)
                     {
-                        stopwatch.Restart();
-                        nextTrigger = Interval;
+                        nextTrigger = GetNextTrigger(nextTrigger, elapsed, Interval);
 
                         Elapsed?.Invoke(this, EventArgs.Empty);
                         break;

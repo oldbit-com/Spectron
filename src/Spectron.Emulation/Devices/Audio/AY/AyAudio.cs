@@ -14,6 +14,7 @@ internal sealed class AyAudio
     private readonly double _sampleRate;
 
     private int _ayTicks;
+    private int _frameStartTicks;
     private long _clockStepCounter;
     private readonly EmulatorClock _clock;
     private readonly AyDevice _ay;
@@ -26,11 +27,16 @@ internal sealed class AyAudio
         _statesPerSample = (long)(Multiplier * statesPerSample);
         _sampleRate = statesPerSample / AyCycles;
 
-        _ay.OnUpdateAudio = () => Update(clock.UlaTicks);
+        _ay.OnUpdateAudio = () => Update(ElapsedTicks);
     }
+
+    // The clock does not start the frame at zero when the previous one ran over. Those ticks have already been played.
+    private int ElapsedTicks => _clock.UlaTicks - _frameStartTicks;
 
     internal void NewFrame()
     {
+        _frameStartTicks = _clock.UlaTicks;
+
         _ay.ChannelA.Samples.Clear();
         _ay.ChannelB.Samples.Clear();
         _ay.ChannelC.Samples.Clear();
@@ -38,11 +44,17 @@ internal sealed class AyAudio
 
     internal void EndFrame()
     {
-        Update(_clock.UlaTicks);
-        _ayTicks -= _clock.UlaTicks;
+        var frameTicks = ElapsedTicks;
+
+        Update(frameTicks);
+        _ayTicks -= frameTicks;
     }
 
-    internal void Reset() => _ay.Reset();
+    internal void Reset()
+    {
+        _frameStartTicks = 0;
+        _ay.Reset();
+    }
 
     private void Update(int ticks)
     {
