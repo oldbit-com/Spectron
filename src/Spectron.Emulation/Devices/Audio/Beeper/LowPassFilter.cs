@@ -3,7 +3,7 @@ namespace OldBit.Spectron.Emulation.Devices.Audio.Beeper;
 internal sealed class LowPassFilter
 {
     private const double CutoffFreq = 5000.0;
-    private const double Q = 0.1; // Butterworth response
+    private const double Q = 0.7071; // Butterworth response, 1 / sqrt(2)
 
     // Biquad filter state
     private float _z1, _z2;

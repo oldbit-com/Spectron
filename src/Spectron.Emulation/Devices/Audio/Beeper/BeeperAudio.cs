@@ -5,18 +5,21 @@ internal sealed class BeeperAudio
     private const int AccuracyMultiplier = 1000;  // Used to avoid floating point arithmetic and rounding errors
 
     private byte _lastEarMic;
-    private int _remainingTicks;
+    private int _sampleTicks;   // Ticks collected so far for the current sample (multiplied)
+    private long _sampleSum;    // Sum of the levels over those ticks
+    private int _frameStartTicks;
 
     private readonly EmulatorClock _clock;
     private readonly int _statesPerSample;
     private readonly BeeperStates _beeperStates = new();
     private readonly LowPassFilter _lowPassFilter;
+    private readonly HighPassFilter _highPassFilter;
 
     private const int Volume = 10_000;
     private readonly short[] _volumeLevels =
     [
         0,         // -Volume,
-        0,         // (short)(0.66f / 3.70f * Volume),
+        (short)(0.66f / 3.70f * Volume),
         -(short)(3.56f / 3.70f * Volume),
         -Volume
     ];
@@ -29,45 +32,35 @@ internal sealed class BeeperAudio
         _statesPerSample = (int)(AccuracyMultiplier * statesPerSample);
 
         _lowPassFilter = new LowPassFilter(statesPerSample, clockMhz * 1_000_000);
+        _highPassFilter = new HighPassFilter(statesPerSample, clockMhz * 1_000_000);
     }
 
-    internal void NewFrame() => Samples.Clear();
+    // The last instruction usually runs past the end of the frame, so the clock does not start the next one at zero.
+    // Those ticks have already been played.
+    private int ElapsedTicks => _clock.UlaTicks - _frameStartTicks;
+
+    internal void NewFrame()
+    {
+        _frameStartTicks = _clock.UlaTicks;
+        Samples.Clear();
+
+        // Anything left is from a frame that was not played, e.g. when the audio is muted
+        _beeperStates.Reset();
+    }
 
     internal void EndFrame()
     {
-        var runningTicks = 0;
+        var startTicks = 0;
 
-        var ticks = _beeperStates.Count == 0 ? _clock.UlaTicks : _beeperStates[0].Ticks;
-        var duration = ticks * AccuracyMultiplier;
-
-        for (var i = 0; i <= _beeperStates.Count; i++)
+        for (var i = 0; i < _beeperStates.Count; i++)
         {
-            runningTicks += duration;
-            duration += _remainingTicks;
+            var state = _beeperStates[i];
 
-            while (duration >= _statesPerSample)
-            {
-                duration -= _statesPerSample;
-
-                // Get sample and apply simple low-pass filter to make edges smoother
-                var sample = i < _beeperStates.Count ? _volumeLevels[_beeperStates[i].EarMic] : _volumeLevels[_lastEarMic];
-
-                // Apply biquad low-pass filter
-                _lowPassFilter.Apply(ref sample);
-
-                Samples.Add(sample);
-            }
-
-            _remainingTicks = duration;
-
-            if (i == _beeperStates.Count)
-            {
-                break;
-            }
-
-            ticks = i == _beeperStates.Count - 1 ? _clock.UlaTicks : _beeperStates[i + 1].Ticks;
-            duration = ticks * AccuracyMultiplier - runningTicks;
+            AddLevel(state.EarMic, state.Ticks - startTicks);
+            startTicks = state.Ticks;
         }
+
+        AddLevel(_lastEarMic, ElapsedTicks - startTicks);
 
         _beeperStates.Reset();
     }
@@ -78,7 +71,7 @@ internal sealed class BeeperAudio
 
         if (_lastEarMic != earMic)
         {
-            _beeperStates.Add(_clock.UlaTicks, _lastEarMic);
+            _beeperStates.Add(ElapsedTicks, _lastEarMic);
         }
 
         _lastEarMic = (byte)earMic;
@@ -87,8 +80,47 @@ internal sealed class BeeperAudio
     internal void Reset()
     {
         _beeperStates.Reset();
-        _remainingTicks = 0;
+        _sampleTicks = 0;
+        _sampleSum = 0;
+        _frameStartTicks = 0;
         _lastEarMic = 0;
         _lowPassFilter.Reset();
+        _highPassFilter.Reset();
+    }
+
+    /// <summary>
+    /// Adds the level held for the given number of ticks. Each sample is the average level over its duration. The output
+    /// can change several times within a sample, and taking just one of those levels would add tones that are not there.
+    /// </summary>
+    private void AddLevel(byte earMic, int ticks)
+    {
+        long level = _volumeLevels[earMic];
+        var duration = ticks * AccuracyMultiplier;
+
+        while (_sampleTicks + duration >= _statesPerSample)
+        {
+            var missingTicks = _statesPerSample - _sampleTicks;
+
+            AddSample((short)((_sampleSum + level * missingTicks) / _statesPerSample));
+
+            duration -= missingTicks;
+            _sampleTicks = 0;
+            _sampleSum = 0;
+        }
+
+        // The rest belongs to the next sample
+        _sampleTicks += duration;
+        _sampleSum += level * duration;
+    }
+
+    private void AddSample(short sample)
+    {
+        // Make edges smoother
+        _lowPassFilter.Apply(ref sample);
+
+        // Remove the constant level, so it is silent when the output does not change
+        _highPassFilter.Apply(ref sample);
+
+        Samples.Add(sample);
     }
 }

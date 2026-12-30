@@ -173,12 +173,12 @@ public sealed class AudioManager
 
             if (StereoMode == StereoMode.Mono)
             {
-                audioBuffer.Add((short)sample);
+                audioBuffer.Add(ToSample(sample));
             }
             else
             {
-                audioBuffer.Add((short)(sampleL ?? sample));
-                audioBuffer.Add((short)(sampleR ?? sample));
+                audioBuffer.Add(ToSample(sampleL ?? sample));
+                audioBuffer.Add(ToSample(sampleR ?? sample));
             }
         }
 
@@ -261,6 +261,9 @@ public sealed class AudioManager
 
         return (left, right);
     }
+
+    // The AY and the beeper together can exceed the 16-bit range
+    private static short ToSample(int sample) => (short)Math.Clamp(sample, short.MinValue, short.MaxValue);
 
     private static int MonoMix(int beeperSample, int leftChannelSample, int centerChannelSample, int rightChannelSample) =>
         leftChannelSample + centerChannelSample + rightChannelSample + beeperSample;

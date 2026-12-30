@@ -21,6 +21,34 @@ public class AyAudioTests
     public void WhenChannelsHoldLevel_Spectrum128K_ShouldProduceConstantSamples(int volume) =>
         AssertConstantSamples(Hardware.Spectrum128K, volume);
 
+    [Fact]
+    public void WhenFramesOverrun_ShouldNotCountOverrunTicksTwice()
+    {
+        const int frames = 500;
+
+        var hardware = Hardware.Spectrum128K;
+        var clock = new EmulatorClock(hardware.TicksPerFrame);
+        clock.NewFrame(hardware.TicksPerFrame);
+
+        var ay = new AyDevice { IsEnabled = true };
+        var ayAudio = new AyAudio(clock, ay, (double)hardware.TicksPerFrame / SamplesPerFrame);
+        var count = 0;
+
+        for (var frame = 0; frame < frames; frame++)
+        {
+            ayAudio.NewFrame();
+
+            // Every frame ends 10 ticks late and the clock carries them over to the next one
+            clock.AddTicks(hardware.TicksPerFrame + 10 - clock.FrameTicks);
+            ayAudio.EndFrame();
+            clock.NewFrame(hardware.TicksPerFrame);
+
+            count += ay.ChannelA.Samples.Count;
+        }
+
+        count.ShouldBeInRange(frames * SamplesPerFrame, frames * SamplesPerFrame + 2);
+    }
+
     private static void AssertConstantSamples(HardwareSettings hardware, int volume)
     {
         var clock = new EmulatorClock(hardware.TicksPerFrame);

@@ -63,6 +63,49 @@ public class AudioManagerTests
         samples.ShouldAllBe(sample => Math.Abs(sample - level) <= 3);
     }
 
+    [Fact]
+    public void WhenAyAndBeeperExceedSampleRange_ShouldNotWrapAround()
+    {
+        AudioManager.UseSilentAudioPlayer = true;
+
+        var hardware = Hardware.Spectrum128K;
+        var clock = new EmulatorClock(hardware.TicksPerFrame);
+        var audioManager = new AudioManager(clock, null, hardware, port => (port & 0x01) == 0)
+        {
+            IsBeeperEnabled = true,
+            IsAyEnabled = true
+        };
+
+        WriteAyRegister(audioManager, 7, 0x3F);
+        WriteAyRegister(audioManager, 8, 15);
+        WriteAyRegister(audioManager, 9, 15);
+        WriteAyRegister(audioManager, 10, 15);
+
+        // Skip the first frame, where the AY starts
+        RunFrame();
+
+        var samples = RunFrame(() => audioManager.Beeper.WritePort(0xFE, 0x08));
+
+        audioManager.Stop();
+
+        samples.Max().ShouldBe(short.MaxValue);
+        samples.Min().ShouldBeGreaterThan((short)0);
+
+        List<short> RunFrame(Action? action = null)
+        {
+            audioManager.NewFrame();
+            action?.Invoke();
+            clock.AddTicks(hardware.TicksPerFrame);
+
+            var audioBuffer = audioManager.EndFrame();
+            clock.NewFrame(hardware.TicksPerFrame);
+
+            return Enumerable.Range(0, audioBuffer.Count / 2)
+                .Select(i => BitConverter.ToInt16(audioBuffer.Buffer, i * 2))
+                .ToList();
+        }
+    }
+
     private static void WriteAyRegister(AudioManager audioManager, byte register, byte value)
     {
         audioManager.Ay.WritePort(0xFFFD, register);
