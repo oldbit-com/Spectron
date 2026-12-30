@@ -75,6 +75,7 @@ public sealed class Emulator
     }
 
     public KeyboardState KeyboardState { get; }
+    public KeySequencePlayer KeySequencePlayer { get; }
     public TapeManager TapeManager { get; }
     public MicrodriveManager MicrodriveManager { get; }
     public DiskDriveManager DiskDriveManager { get; }
@@ -115,6 +116,7 @@ public sealed class Emulator
         ILogger logger)
     {
         KeyboardState = keyboardState;
+        KeySequencePlayer = new KeySequencePlayer(keyboardState);
         _timeMachine = timeMachine;
         _logger = logger;
 
@@ -180,6 +182,9 @@ public sealed class Emulator
         _emulationTimer.Stop();
         _emulationTimer.Dispose();
 
+        // The keyboard state is shared with the next emulator, so no key can be left pressed
+        KeySequencePlayer.Stop();
+
         if (isAppClosing)
         {
             GamepadManager.Stop();
@@ -214,6 +219,7 @@ public sealed class Emulator
         Cpu.Reset();
         ScreenBuffer.Reset();
         UlaPlus.Reset();
+        KeySequencePlayer.Stop();
         KeyboardState.Reset();
         Interface1.Reset();
         DivMmc.Reset();
@@ -435,6 +441,7 @@ public sealed class Emulator
         }
 
         RzxRecorder?.NewFrame();
+        KeySequencePlayer.NewFrame();
 
         if (RzxPlayer != null)
         {

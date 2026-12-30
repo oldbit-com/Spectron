@@ -1,7 +1,6 @@
-using OldBit.Spectron.Emulation.Devices.Keyboard;
 using static OldBit.Spectron.Emulation.Devices.Keyboard.SpectrumKey;
 
-namespace OldBit.Spectron.Mcp.Input;
+namespace OldBit.Spectron.Emulation.Devices.Keyboard;
 
 /// <summary>
 /// Translates text and key names into Spectrum key combinations.

@@ -2,7 +2,6 @@ using System.Text;
 using OldBit.Spectron.Emulation;
 using OldBit.Spectron.Emulation.Devices.Keyboard;
 using OldBit.Spectron.Emulation.Devices.Memory;
-using OldBit.Spectron.Mcp.Input;
 using static OldBit.Spectron.Emulation.Devices.Keyboard.SpectrumKey;
 
 namespace OldBit.Spectron.Mcp.Basic;

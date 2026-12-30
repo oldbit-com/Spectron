@@ -34,6 +34,7 @@ The ZX Spectrum was my first computer, and I still have a deep affection for it.
 - [x] Adjustable emulation speed (frames/second)
 - [x] Adjustable clock speed (3.5, 7, 14 and 28 MHz)
 - [x] Keyboard-based joystick emulation: Kempston, Sinclair, Cursor, and Fuller
+- [x] [Key sequences](docs/KeySequence.md): play entered text as key presses
 - [x] Audio and video recording
 - [x] Support for alternative and custom ROMs
 - [x] Built-in debugger

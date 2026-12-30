@@ -72,6 +72,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
     private readonly Stopwatch _renderStopwatch = new();
     private readonly FrameRateCalculator _frameRateCalculator = new();
     private readonly ScreenshotViewModel _screenshotViewModel;
+    private readonly KeySequenceViewModel _keySequenceViewModel;
 
     internal Emulator? Emulator { get; set; }
     private FrameBufferConverter? _frameBufferConverter;
@@ -324,6 +325,9 @@ public partial class MainViewModel : ObservableObject, IDisposable
     [RelayCommand]
     private Task TakeScreenshot() => HandleScreenshot();
 
+    [RelayCommand]
+    private void ShowKeySequenceView() => OpenKeySequenceWindow();
+
     // View
     [RelayCommand]
     private void ToggleFullScreen() => HandleToggleFullScreen();
@@ -432,6 +436,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
         DiskDriveMenuViewModel = diskDriveMenuViewModel;
         recentFilesViewModel.OpenRecentFileAsync = async fileName => await HandleLoadFileAsync(fileName);
         _screenshotViewModel = new ScreenshotViewModel(fileDialogs, messageDialogs);
+        _keySequenceViewModel = new KeySequenceViewModel(() => Emulator?.KeySequencePlayer, HandleKeySequenceStarted);
 
         tapeManager.TapeChanged += HandleTapeTapeChanged;
         microdriveManager.CartridgeChanged += HandleCartridgeChanged;

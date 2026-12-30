@@ -1,0 +1,67 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewModels="clr-namespace:OldBit.Spectron.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="520" d:DesignHeight="400"
+        x:Class="OldBit.Spectron.Views.KeySequenceView"
+        x:DataType="viewModels:KeySequenceViewModel"
+        WindowStartupLocation="CenterOwner"
+        Width="520"
+        Height="400"
+        MinWidth="400"
+        MinHeight="280"
+        Title="Key Sequence">
+
+    <Grid RowDefinitions="*,Auto,Auto,Auto" RowSpacing="10" Margin="10">
+        <TextBox
+            Grid.Row="0"
+            Text="{Binding Text}"
+            IsReadOnly="{Binding IsPlaying}"
+            AcceptsReturn="True"
+            TextWrapping="Wrap"
+            VerticalAlignment="Stretch"
+            VerticalContentAlignment="Top"
+            Padding="8"
+            FontFamily="{StaticResource HackRegular}"
+            PlaceholderText="Keys to press, for example: 10P{500}QA"/>
+
+        <SelectableTextBlock
+            Grid.Row="1"
+            TextWrapping="Wrap"
+            FontSize="12"
+            Opacity="0.7"
+            Text="{}{500} pauses for 500 ms before the next key. Other keys: {ENTER} {SPACE} {LEFT} {RIGHT} {UP} {DOWN} {DELETE} {BREAK} {CAPS+1} {SYM+P}"/>
+
+        <CheckBox
+            Grid.Row="2"
+            Content="Ignore spaces and new lines"
+            ToolTip.Tip="When not selected, a space presses SPACE and a new line presses ENTER"
+            IsChecked="{Binding IgnoreWhitespace}"/>
+
+        <Grid Grid.Row="3" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+            <Panel Grid.Column="0" VerticalAlignment="Center">
+                <TextBlock Text="{Binding Status}"/>
+                <TextBlock
+                    Text="{Binding Error}"
+                    TextWrapping="Wrap"
+                    Foreground="{DynamicResource SemiColorDanger}"
+                    IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+            </Panel>
+
+            <Button
+                Grid.Column="1"
+                Width="80"
+                HorizontalContentAlignment="Center"
+                Content="Play"
+                Command="{Binding PlayCommand}"/>
+
+            <Button
+                Grid.Column="2"
+                Width="80"
+                HorizontalContentAlignment="Center"
+                Content="Stop"
+                Command="{Binding StopCommand}"/>
+        </Grid>
+    </Grid>
+</Window>

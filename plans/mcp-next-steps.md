@@ -21,7 +21,7 @@ at this file and naming the step, for example:
 | `src/Spectron.Mcp/EmulatorController.cs` | Serialises tool calls, pauses or restores the run state, drives frames, `StopReason` |
 | `src/Spectron.Mcp/Tools/EmulatorTools.cs` | The 15 tools. Tool and parameter `[Description]` texts are what agents read |
 | `src/Spectron.Mcp/Tools/DebuggerTools.cs` | Breakpoint and stepping tools (step 4) |
-| `src/Spectron.Mcp/Input/KeyMapper.cs` | Text and key names to `SpectrumKey` combinations |
+| `src/Spectron.Emulation/Devices/Keyboard/KeyMapper.cs` | Text and key names to `SpectrumKey` combinations |
 | `src/Spectron.Mcp/Screen/ScreenTextReader.cs` | Display file to text via ROM font matching (inverse and block graphics) |
 | `src/Spectron.Emulation/Screen/PngEncoder.cs` | PNG encoding (moved here from Spectron.Mcp in #81) |
 | `src/Spectron/ViewModels/MainViewModel.Mcp.cs` | `IEmulatorHost` implementation, start or stop from preferences and command line |

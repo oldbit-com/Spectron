@@ -43,6 +43,9 @@ public partial class MainWindow : Window
         WeakReferenceMessenger.Default.Register<MainWindow, ShowKeyboardViewMessage>(this, (window, message) =>
             Show<KeyboardView>(window, message.ViewModel));
 
+        WeakReferenceMessenger.Default.Register<MainWindow, ShowKeySequenceViewMessage>(this, (window, message) =>
+            Show<KeySequenceView>(window, message.ViewModel));
+
         WeakReferenceMessenger.Default.Register<MainWindow, ShowLogViewMessage>(this, (_, message) =>
             Show<LogView>(null, message.ViewModel));
 

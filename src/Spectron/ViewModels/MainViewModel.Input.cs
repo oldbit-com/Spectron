@@ -87,6 +87,18 @@ partial class MainViewModel
         Emulator?.KeyboardState.KeyUp(e.Keys);
     }
 
+    private void HandleKeySequenceStarted()
+    {
+        MainWindow?.Activate();
+
+        _shouldResume = false;
+
+        if (IsPaused)
+        {
+            Resume();
+        }
+    }
+
     private void ConfigureShiftKeys(KeyboardSettings settings) => _keyboardHandler.UpdateSettings(settings);
 
     private bool JoystickHandled(SpectrumKeyEventArgs e)
