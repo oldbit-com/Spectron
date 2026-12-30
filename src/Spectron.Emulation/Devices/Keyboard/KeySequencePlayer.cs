@@ -15,12 +15,12 @@ public sealed class KeySequencePlayer
     /// <summary>
     /// How long a key is held, 100 ms, which is typical for a person typing.
     /// </summary>
-    internal const int HoldFrames = 5;
+    private const int HoldFrames = 5;
 
     /// <summary>
     /// The gap before the next key, 120 ms. The ROM needs 5 frames before it accepts the same key again.
     /// </summary>
-    internal const int ReleaseFrames = 6;
+    private const int ReleaseFrames = 6;
 
     private readonly KeyboardState _keyboardState;
     private readonly Lock _lock = new();
