@@ -87,9 +87,6 @@ partial class MainViewModel
         Emulator?.KeyboardState.KeyUp(e.Keys);
     }
 
-    /// <summary>
-    /// The emulator is usually paused at this point, because opening the key sequence window deactivates the main window.
-    /// </summary>
     private void HandleKeySequenceStarted()
     {
         MainWindow?.Activate();

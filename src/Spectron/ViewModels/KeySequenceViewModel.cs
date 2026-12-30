@@ -7,11 +7,6 @@ using OldBit.Spectron.Emulation.Devices.Keyboard;
 
 namespace OldBit.Spectron.ViewModels;
 
-/// <summary>
-/// Plays the entered text as key presses on the emulated keyboard.
-/// </summary>
-/// <param name="getPlayer">Gets the player of the current emulator, which changes when a file is loaded.</param>
-/// <param name="onStarted">Called after the sequence has started.</param>
 public partial class KeySequenceViewModel(Func<KeySequencePlayer?> getPlayer, Action onStarted) : ObservableObject
 {
     private KeySequencePlayer? _player;
@@ -74,7 +69,6 @@ public partial class KeySequenceViewModel(Func<KeySequencePlayer?> getPlayer, Ac
     [RelayCommand(CanExecute = nameof(IsPlaying))]
     private void Stop() => _player?.Stop();
 
-    // Can be raised on the emulator thread
     private void OnProgressChanged() => Dispatcher.UIThread.Post(UpdateProgress);
 
     private void UpdateProgress()
