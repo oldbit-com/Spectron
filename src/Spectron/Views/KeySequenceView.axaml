@@ -31,7 +31,7 @@
             TextWrapping="Wrap"
             FontSize="12"
             Opacity="0.7"
-            Text="{}{500} pauses for 500 ms before the next key. Other keys: {ENTER} {SPACE} {LEFT} {RIGHT} {UP} {DOWN} {DELETE} {BREAK} {CAPS+1} {SYM+P}"/>
+            Text="{}{500} pauses for 500 ms before the next key. Other keys: {ENTER} {SPACE} {LEFT} {RIGHT} {UP} {DOWN} {DELETE} {BREAK} {CAPS+1} {SYM+P}. Comments are not played: {# Level 1}"/>
 
         <CheckBox
             Grid.Row="2"

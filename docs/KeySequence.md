@@ -15,6 +15,24 @@ For example, `10P` presses and releases the keys `1`, `0` and `P`.
 | `{LEFT}` `{RIGHT}` `{UP}` `{DOWN}`    | Presses the cursor key, which is CAPS SHIFT together with 5, 8, 7 or 6 |
 | `{DELETE}` `{BREAK}` `{EDIT}`         | Presses the named key                                                  |
 | `{CAPS+1}` `{SYM+P}`                  | Presses the keys together. `{CAPS}` and `{SYM}` press only the shift   |
+| `{# Level 1}`                         | A comment, no keys are pressed                                         |
+
+## Comments
+
+Text between `{#` and `}` is a comment. It can be placed anywhere, and it can span several lines:
+
+```
+{# Level 1}
+OOPPQ{500}A
+{# Level 2, wait for the door}
+{2000}PPQ {# jump} O
+```
+
+A comment on its own line does not press ENTER at the end of that line. Any other spaces and new lines around a comment
+are still pressed, unless **Ignore spaces and new lines** is selected.
+
+A part of the sequence can be commented out, also when it contains braces: `{# OOPP{500}Q}`. Every `{` inside a comment
+needs a matching `}`.
 
 ## Timing
 
