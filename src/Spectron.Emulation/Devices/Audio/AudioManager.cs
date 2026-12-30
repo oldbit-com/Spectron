@@ -262,7 +262,6 @@ public sealed class AudioManager
         return (left, right);
     }
 
-    // The AY and the beeper together can exceed the 16-bit range
     private static short ToSample(int sample) => (short)Math.Clamp(sample, short.MinValue, short.MaxValue);
 
     private static int MonoMix(int beeperSample, int leftChannelSample, int centerChannelSample, int rightChannelSample) =>
