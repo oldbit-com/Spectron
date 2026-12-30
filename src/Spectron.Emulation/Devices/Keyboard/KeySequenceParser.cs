@@ -8,7 +8,7 @@ namespace OldBit.Spectron.Emulation.Devices.Keyboard;
 /// <remarks>
 /// Every character is a key press, for example "10P" presses 1, 0 and P. The case of letters does not matter.
 /// Symbols are pressed together with SYMBOL SHIFT. Braces contain either a pause in milliseconds, "{500}",
-/// or named keys pressed together, "{ENTER}" or "{CAPS+5}".
+/// or named keys pressed together, "{ENTER}" or "{CAPS+5}". Braces starting with # are a comment, "{# Level 1}".
 /// </remarks>
 public static class KeySequenceParser
 {
@@ -35,6 +35,21 @@ public static class KeySequenceParser
                 continue;
             }
 
+            if (IsComment(text, i))
+            {
+                var isLineStart = i == 0 || text[i - 1] == '\n';
+
+                i = FindCommentEnd(text, i);
+
+                // A comment on its own line should not press ENTER
+                if (isLineStart && i + 1 < text.Length && text[i + 1] == '\n')
+                {
+                    i++;
+                }
+
+                continue;
+            }
+
             if (c == '{')
             {
                 var end = text.IndexOf('}', i);
@@ -57,6 +72,29 @@ public static class KeySequenceParser
         }
 
         return steps;
+    }
+
+    private static bool IsComment(string text, int position) =>
+        text.AsSpan(position).StartsWith("{#", StringComparison.Ordinal);
+
+    // Braces can be nested, so a part of the sequence can be commented out
+    private static int FindCommentEnd(string text, int start)
+    {
+        var depth = 0;
+
+        for (var i = start; i < text.Length; i++)
+        {
+            if (text[i] == '{')
+            {
+                depth++;
+            }
+            else if (text[i] == '}' && --depth == 0)
+            {
+                return i;
+            }
+        }
+
+        throw CreateError("Missing closing '}' of the comment", text, start);
     }
 
     private static KeySequenceStep ParseBraces(string text, int start, int end)
