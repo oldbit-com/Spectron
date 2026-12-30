@@ -48,7 +48,11 @@ partial class MainViewModel
         catch (Exception ex)
         {
             await _messageDialogs.Error(ex.Message);
-            RecentFilesViewModel.Remove(filePath);
+
+            if (ex is not TimeoutException)
+            {
+                RecentFilesViewModel.Remove(filePath);
+            }
         }
         finally
         {
@@ -70,7 +74,9 @@ partial class MainViewModel
             throw new NotSupportedException($"Unsupported file type: {Path.GetExtension(filePath)}.");
         }
 
-        using var archive = fileType.IsArchive() ? new ZipArchiveReader(filePath) : null;
+        var fileStream = await FileReader.ReadAsync(filePath);
+
+        using var archive = fileType.IsArchive() ? new ZipArchiveReader(fileStream) : null;
 
         ArchiveEntry? entry = null;
 
@@ -87,7 +93,7 @@ partial class MainViewModel
 
         // Declared after the archive, so it is disposed first: a zip entry stream needs the archive open.
         await using var stream = archive == null || entry == null
-            ? File.OpenRead(filePath)
+            ? fileStream
             : archive.GetFile(entry.Name) ?? throw new FileNotFoundException($"File {entry.Name} not found in the archive.");
 
         switch (fileType)
@@ -110,7 +116,7 @@ partial class MainViewModel
             default:
                 if (_preferences.IsAutoLoadPokeFilesEnabled)
                 {
-                    TryAutoLoadPokeFile(filePath);
+                    await TryAutoLoadPokeFileAsync(filePath);
                 }
 
                 break;
@@ -178,18 +184,19 @@ partial class MainViewModel
         Emulator?.DiskDriveManager.Drives[DriveId.DriveA].InsertDisk(filePath, stream);
     }
 
-    private void TryAutoLoadPokeFile(string filePath)
+    private async Task TryAutoLoadPokeFileAsync(string filePath)
     {
         try
         {
             var pokeFilePath = Path.ChangeExtension(filePath, ".pok");
 
-            if (!File.Exists(pokeFilePath))
+            if (!await FileReader.ExistsAsync(pokeFilePath))
             {
                 return;
             }
 
-            _pokeFile = PokeFile.Load(pokeFilePath);
+            await using var stream = await FileReader.ReadAsync(pokeFilePath);
+            _pokeFile = PokeFile.Load(stream);
         }
         catch
         {
