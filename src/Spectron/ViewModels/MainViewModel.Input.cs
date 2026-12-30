@@ -87,6 +87,21 @@ partial class MainViewModel
         Emulator?.KeyboardState.KeyUp(e.Keys);
     }
 
+    /// <summary>
+    /// The emulator is usually paused at this point, because opening the key sequence window deactivates the main window.
+    /// </summary>
+    private void HandleKeySequenceStarted()
+    {
+        MainWindow?.Activate();
+
+        _shouldResume = false;
+
+        if (IsPaused)
+        {
+            Resume();
+        }
+    }
+
     private void ConfigureShiftKeys(KeyboardSettings settings) => _keyboardHandler.UpdateSettings(settings);
 
     private bool JoystickHandled(SpectrumKeyEventArgs e)

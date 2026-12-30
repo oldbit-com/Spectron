@@ -1,8 +1,7 @@
 using OldBit.Spectron.Emulation.Devices.Keyboard;
-using OldBit.Spectron.Mcp.Input;
 using static OldBit.Spectron.Emulation.Devices.Keyboard.SpectrumKey;
 
-namespace OldBit.Spectron.Mcp.Tests;
+namespace OldBit.Spectron.Emulator.Tests.Devices.Keyboard;
 
 public class KeyMapperTests
 {

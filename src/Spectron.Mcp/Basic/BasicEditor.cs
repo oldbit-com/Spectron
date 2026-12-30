@@ -271,7 +271,7 @@ internal sealed class BasicEditor : IDisposable
         }
         else
         {
-            Press(Input.KeyMapper.FromChar(c)!);
+            Press(KeyMapper.FromChar(c)!);
         }
     }
 

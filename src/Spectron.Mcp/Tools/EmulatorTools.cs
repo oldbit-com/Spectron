@@ -14,7 +14,6 @@ using OldBit.Spectron.Emulation.Extensions;
 using OldBit.Spectron.Emulation.Files;
 using OldBit.Spectron.Emulation.Screen;
 using OldBit.Spectron.Mcp.Basic;
-using OldBit.Spectron.Mcp.Input;
 using OldBit.Spectron.Mcp.Screen;
 using OldBit.Z80Cpu;
 

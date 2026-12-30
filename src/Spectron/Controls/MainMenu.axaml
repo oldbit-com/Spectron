@@ -149,6 +149,8 @@
             <MenuItem Header="-"/>
             <MenuItem Header="Take Screenshot" Command="{Binding TakeScreenshotCommand}" InputGesture="{x:Static input:KeyGestures.TakeScreenshot}"/>
             <MenuItem Header="View Screenshots" Command="{Binding ShowScreenshotViewerCommand}" InputGesture="{x:Static input:KeyGestures.ViewScreenshots}"/>
+            <MenuItem Header="-"/>
+            <MenuItem Header="Key Sequence" Command="{Binding ShowKeySequenceViewCommand}"/>
         </MenuItem>
 
         <MenuItem Header="_View" Padding="10 0 10 0" Focusable="False">

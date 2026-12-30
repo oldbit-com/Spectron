@@ -138,6 +138,9 @@ partial class MainViewModel
     private void OpenScreenshotViewer() =>
         WeakReferenceMessenger.Default.Send(new ShowScreenshotViewMessage(_screenshotViewModel));
 
+    private void OpenKeySequenceWindow() =>
+        WeakReferenceMessenger.Default.Send(new ShowKeySequenceViewMessage(_keySequenceViewModel));
+
     private void OpenTrainersWindow() =>
         WeakReferenceMessenger.Default.Send(new ShowTrainerViewMessage(Emulator!, _pokeFile));
 

@@ -1,4 +1,4 @@
-using OldBit.Spectron.Mcp.Input;
+using OldBit.Spectron.Emulation.Devices.Keyboard;
 
 namespace OldBit.Spectron.Mcp.Basic;
 

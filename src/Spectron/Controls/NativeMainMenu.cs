@@ -495,6 +495,13 @@ public sealed class NativeMainMenu
             {
                 Command = _viewModel.ShowScreenshotViewerCommand,
                 Gesture = KeyGestures.ViewScreenshots
+            },
+
+            new NativeMenuItemSeparator(),
+
+            new NativeMenuItem("Key Sequence")
+            {
+                Command = _viewModel.ShowKeySequenceViewCommand
             }
         };
 
