@@ -86,7 +86,18 @@ internal sealed class Memory128K : IEmulatorMemory
     {
         IsShadowRomActive = shadowRom != null;
 
-        _activeRom = shadowRom ?? RomBank1;
+        if (shadowRom != null)
+        {
+            _activeRom = shadowRom;
+
+            return;
+        }
+
+        // Unpaging always returns to ROM 1 (48 BASIC), so RomBank must reflect it.
+        // Otherwise, it can remain Bank0 while ROM 1 is active, e.g., after the DivMMC
+        // or Interface 1 shadow ROM is unpaged during reset.
+        RomBank = RomBank.Bank1;
+        _activeRom = RomBank1;
     }
 
     public event MemoryUpdatedEvent? MemoryUpdated;
